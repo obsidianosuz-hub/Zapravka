@@ -104,7 +104,7 @@ export default function Sidebar() {
                       : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                   )}
                 >
-                  <span>Tranzaksiyalar</span>
+                  <span>{t('sidebar_transactions')}</span>
                 </button>
                 <button
                   onClick={() => navigate('/finance/reports')}
@@ -115,7 +115,18 @@ export default function Sidebar() {
                       : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                   )}
                 >
-                  <span>Hisobotlar</span>
+                  <span>{t('sidebar_reports')}</span>
+                </button>
+                <button
+                  onClick={() => navigate('/finance/cash-register')}
+                  className={cn(
+                    "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
+                    location.pathname === '/finance/cash-register'
+                      ? "bg-emerald-105 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold"
+                      : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
+                  )}
+                >
+                  <span>{t('bosh_kassa') || 'Bosh Kassa'}</span>
                 </button>
                 <button
                   onClick={() => navigate('/finance/actions')}
@@ -126,7 +137,7 @@ export default function Sidebar() {
                       : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                   )}
                 >
-                  <span>Harakatlar</span>
+                  <span>{t('sidebar_activity_logs')}</span>
                 </button>
                 <button
                   onClick={() => navigate('/finance/settings')}
@@ -137,7 +148,7 @@ export default function Sidebar() {
                       : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                   )}
                 >
-                  <span>Sozlamalar</span>
+                  <span>{t('sidebar_finance_settings')}</span>
                 </button>
                 <button
                   onClick={() => navigate('/finance/tariffs')}
@@ -149,7 +160,7 @@ export default function Sidebar() {
                   )}
                 >
                   <Fuel className="w-4 h-4 text-emerald-500" />
-                  <span>Yoqilg'i va Tariflar</span>
+                  <span>{t('sidebar_fuel_rates')}</span>
                 </button>
               </div>
             </div>
@@ -170,7 +181,7 @@ export default function Sidebar() {
             >
               <div className="flex items-center space-x-3">
                 <Scale className="w-5 h-5 text-indigo-500" />
-                <span className="font-medium">Yuridik</span>
+                <span className="font-medium">{t('sidebar_legal')}</span>
               </div>
               <ChevronDown className={cn(
                 "w-4 h-4 transition-transform duration-300",
@@ -192,7 +203,7 @@ export default function Sidebar() {
                       : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                   )}
                 >
-                  <span>Shartnomalar</span>
+                  <span>{t('sidebar_contracts')}</span>
                 </button>
                 <button
                   onClick={() => navigate('/yuridik/customs')}
@@ -203,7 +214,7 @@ export default function Sidebar() {
                       : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                   )}
                 >
-                  <span>Bojxona (Import)</span>
+                  <span>{t('sidebar_customs')}</span>
                 </button>
                 <button
                   onClick={() => navigate('/yuridik/shablonlar')}
@@ -214,7 +225,7 @@ export default function Sidebar() {
                       : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                   )}
                 >
-                  <span>Shablonlar</span>
+                  <span>{t('sidebar_templates')}</span>
                 </button>
                 <button
                   onClick={() => navigate('/yuridik/compliance')}
@@ -225,7 +236,7 @@ export default function Sidebar() {
                       : "text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                   )}
                 >
-                  <span>Litsenziyalar</span>
+                  <span>{t('sidebar_licenses')}</span>
                 </button>
               </div>
             </div>
@@ -293,7 +304,7 @@ export default function Sidebar() {
                   )}
                 >
                   <Zap className="w-4 h-4 text-green-500" />
-                  <span>Elektr</span>
+                  <span>{t('electric') || 'Elektr'}</span>
                 </button>
               </div>
             </div>
@@ -319,7 +330,6 @@ export default function Sidebar() {
           )}
 
           {/* ── Sozlamalar ── */}
-          {user?.role !== 'CASHIER' && (
           <button
             onClick={() => navigate('/settings')}
             className={cn(
@@ -332,7 +342,6 @@ export default function Sidebar() {
             <Settings className="w-5 h-5 text-rose-500" />
             <span className="font-medium">{t('settings')}</span>
           </button>
-          )}
 
           {/* ── Developer ── */}
           {user?.role === 'ADMIN' && (
@@ -346,7 +355,7 @@ export default function Sidebar() {
             )}
           >
             <Key className="w-5 h-5 text-yellow-500" />
-            <span className="font-medium">Developer</span>
+            <span className="font-medium">{t('sidebar.developer')}</span>
           </button>
           )}
 

@@ -35,7 +35,7 @@ export default function MobileDashboard() {
     const fetchStats = async (showLoading = false) => {
       if (showLoading) setLoading(true);
       try {
-        const res = await axios.get(`http://127.0.0.1:3000/api/dashboard/stats?period=${period}`);
+        const res = await axios.get(`${axios.defaults.baseURL}/api/dashboard/stats?period=${period}`);
         setStats(res.data);
       } catch (err) {
         console.error("Failed to fetch stats", err);

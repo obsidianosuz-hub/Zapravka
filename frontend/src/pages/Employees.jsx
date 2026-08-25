@@ -32,7 +32,7 @@ export default function Employees() {
   const fetchEmployees = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://127.0.0.1:3000/api/auth/users');
+      const res = await axios.get(`${axios.defaults.baseURL}/api/auth/users`);
       setEmployees(res.data);
     } catch (err) {
       console.error("Failed to fetch employees", err);
@@ -63,13 +63,13 @@ export default function Employees() {
     try {
       if (editingId) {
         // Update user
-        const res = await axios.put(`http://127.0.0.1:3000/api/auth/users/${editingId}`, {
+        const res = await axios.put(`${axios.defaults.baseURL}/api/auth/users/${editingId}`, {
           name, username, password, pinCode, role, email, phone, telegramHandle
         });
         setEmployees(prev => prev.map(emp => emp.id === editingId ? res.data.user : emp));
       } else {
         // Create user
-        const res = await axios.post('http://127.0.0.1:3000/api/auth/users', {
+        const res = await axios.post(`${axios.defaults.baseURL}/api/auth/users`, {
           name, username, password, pinCode, role, email, phone, telegramHandle
         });
         setEmployees(prev => [...prev, res.data.user]);
@@ -111,7 +111,7 @@ export default function Employees() {
   const handleDeleteEmployee = async (id) => {
     if (window.confirm("Rostdan ham bu xodimni o'chirmoqchimisiz?")) {
       try {
-        await axios.delete(`http://127.0.0.1:3000/api/auth/users/${id}`);
+        await axios.delete(`${axios.defaults.baseURL}/api/auth/users/${id}`);
         setEmployees(prev => prev.filter(emp => emp.id !== id));
       } catch (err) {
         console.error("Xodimni o'chirishda xatolik", err);
@@ -294,6 +294,7 @@ export default function Employees() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
+                    autoComplete="off"
                     className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm"
                     placeholder="Masalan: Vali Aliyev"
                   />
@@ -305,6 +306,7 @@ export default function Employees() {
                     required
                     value={username}
                     onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s/g, ''))}
+                    autoComplete="off"
                     className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm"
                     placeholder="Masalan: aliyev_v"
                   />
@@ -320,6 +322,7 @@ export default function Employees() {
                       required={!editingId}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      autoComplete="new-password"
                       className="w-full p-3 pr-10 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm"
                       placeholder="••••••••"
                     />
@@ -340,6 +343,7 @@ export default function Employees() {
                     maxLength={4}
                     value={pinCode}
                     onChange={(e) => setPinCode(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                    autoComplete="new-password"
                     className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm text-center font-mono tracking-widest"
                     placeholder="----"
                   />

@@ -4,10 +4,12 @@ import {
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import { useSettings } from '../context/SettingsContext';
 
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 export default function Contracts() {
+  const { t } = useSettings();
   const [contracts, setContracts] = useState(() => {
     const saved = localStorage.getItem('legalContracts');
     if (saved) return JSON.parse(saved);
@@ -108,15 +110,15 @@ export default function Contracts() {
     setClientName('');
     setTotalAmount('');
     setIsModalOpen(false);
-    triggerToast("Yangi shartnoma muvaffaqiyatli qo'shildi!");
+    triggerToast(t('contracts.toast_add'));
   };
 
   const handleDelete = (id) => {
-    if (window.confirm("Rostdan ham ushbu shartnomani o'chirib tashlamoqchimisiz?")) {
+    if (window.confirm(t('contracts.confirm_del'))) {
       const updated = contracts.filter(c => c.id !== id);
       setContracts(updated);
       localStorage.setItem('legalContracts', JSON.stringify(updated));
-      triggerToast("Shartnoma o'chirildi.");
+      triggerToast(t('contracts.toast_delete'));
     }
   };
 
@@ -134,9 +136,9 @@ export default function Contracts() {
       <div className="border-b border-gray-200 dark:border-gray-800 pb-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Shartnomalar</h1>
+            <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">{t('contracts.title')}</h1>
             <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
-              Yuridik
+              {t('contracts.badge')}
             </span>
           </div>
           <button
@@ -144,38 +146,38 @@ export default function Contracts() {
             className="flex items-center justify-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-xl font-bold transition-all shadow-lg shadow-indigo-600/20 active:scale-[0.98] w-fit text-sm"
           >
             <Plus className="w-4 h-4" />
-            <span>Yangi Shartnoma Tuzish</span>
+            <span>{t('contracts.add_btn')}</span>
           </button>
         </div>
         <p className="text-gray-650 dark:text-gray-350 mt-2 max-w-3xl text-sm leading-relaxed">
-          Mijozlar, import hamkorlari va xizmat ko'rsatish bo'yicha imzolangan shartnoma nusxalarini yoki shablondan tayyorlangan shartnomalarni boshqarish.
+          {t('contracts.desc')}
         </p>
       </div>
 
       {/* Contracts Table List */}
       <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <h3 className="text-xs font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-6">
-          • FAOL SHARTNOMALAR RO'YXATI
+          • {t('contracts.list_title')}
         </h3>
 
         <div className="overflow-x-auto">
           {contracts.length === 0 ? (
             <div className="text-center py-16 text-gray-600 dark:text-gray-450 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl">
               <FileCheck className="w-12 h-12 mx-auto mb-3 opacity-20" />
-              <p className="font-semibold text-sm">Hozircha birorta shartnoma imzolanmagan.</p>
+              <p className="font-semibold text-sm">{t('contracts.empty')}</p>
             </div>
           ) : (
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm font-semibold">
                   <th className="pb-4 w-12 text-center">#</th>
-                  <th className="pb-4">SHARTNOMA № / NOMI</th>
-                  <th className="pb-4">Mijoz / Hamkor</th>
-                  <th className="pb-4">Sana</th>
-                  <th className="pb-4">Summa</th>
-                  <th className="pb-4">Status</th>
-                  <th className="pb-4 text-center">Fayl</th>
-                  <th className="pb-4 text-right">Amallar</th>
+                  <th className="pb-4">{t('contracts.col_name')}</th>
+                  <th className="pb-4">{t('contracts.col_client')}</th>
+                  <th className="pb-4">{t('contracts.col_date')}</th>
+                  <th className="pb-4">{t('contracts.col_amount')}</th>
+                  <th className="pb-4">{t('contracts.col_status')}</th>
+                  <th className="pb-4 text-center">{t('contracts.col_file')}</th>
+                  <th className="pb-4 text-right">{t('contracts.col_actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
@@ -212,7 +214,7 @@ export default function Contracts() {
                       <button 
                         onClick={() => triggerToast(`Yuklab olish boshlandi: contract_${c.number}.${c.fileType}`)}
                         className="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-gray-600 dark:text-gray-200 rounded-lg transition-all"
-                        title="Yuklab olish"
+                        title={t('contracts.download')}
                       >
                         <Download className="w-4 h-4" />
                       </button>
@@ -221,7 +223,7 @@ export default function Contracts() {
                       <button
                         onClick={() => handleDelete(c.id)}
                         className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
-                        title="O'chirish"
+                        title={t('contracts.delete')}
                       >
                         <Trash2 className="w-4.5 h-4.5" />
                       </button>
@@ -243,7 +245,7 @@ export default function Contracts() {
             <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-700/50">
               <h3 className="text-xl font-bold flex items-center space-x-2">
                 <FileCheck className="w-5 h-5 text-indigo-500" />
-                <span>Yangi Shartnoma Qo'shish</span>
+                <span>{t('contracts.modal_title')}</span>
               </h3>
               <button 
                 onClick={() => setIsModalOpen(false)}
@@ -266,7 +268,7 @@ export default function Contracts() {
                 )}
               >
                 <Upload className="w-4 h-4" />
-                <span>Haqiqiy shartnoma yuklash</span>
+                <span>{t('contracts.mode_upload')}</span>
               </button>
               <button
                 type="button"
@@ -279,7 +281,7 @@ export default function Contracts() {
                 )}
               >
                 <FileText className="w-4 h-4" />
-                <span>Shablondan yaratish</span>
+                <span>{t('contracts.mode_template')}</span>
               </button>
             </div>
 
@@ -290,7 +292,7 @@ export default function Contracts() {
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Shartnoma Raqami</label>
+                      <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('contracts.form_num')}</label>
                       <input
                         type="text"
                         required
@@ -301,7 +303,7 @@ export default function Contracts() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Shartnoma Nomi</label>
+                      <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('contracts.form_name')}</label>
                       <input
                         type="text"
                         required
@@ -315,7 +317,7 @@ export default function Contracts() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Mijoz / Hamkor</label>
+                      <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('contracts.form_client')}</label>
                       <input
                         type="text"
                         value={clientName}
@@ -325,7 +327,7 @@ export default function Contracts() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Umumiy Summa (UZS)</label>
+                      <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('contracts.form_amount')}</label>
                       <input
                         type="number"
                         value={totalAmount}
@@ -338,15 +340,15 @@ export default function Contracts() {
 
                   <div className="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl p-6 text-center cursor-pointer hover:border-indigo-400 transition-colors">
                     <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                    <p className="text-xs font-bold text-gray-500 dark:text-gray-400">PDF, JPG yoki PNG formatdagi skanerlangan faylni yuklang</p>
-                    <p className="text-[10px] text-gray-400 mt-1">Hajmi 15MB gacha</p>
+                    <p className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('contracts.form_upload')}</p>
+                    <p className="text-[10px] text-gray-400 mt-1">{t('contracts.form_size')}</p>
                   </div>
                 </>
               ) : (
                 /* Mode B: Generate from Template Form */
                 <>
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Qolip (Shablon) tanlash</label>
+                    <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('contracts.tpl_select')}</label>
                     <select
                       value={selectedTemplateId}
                       onChange={(e) => setSelectedTemplateId(e.target.value)}
@@ -405,7 +407,7 @@ export default function Contracts() {
 
                   {/* Document Live Preview */}
                   <div className="bg-slate-50 dark:bg-slate-900 border border-gray-200 dark:border-gray-750 p-4 rounded-2xl text-xs font-mono text-gray-650 dark:text-slate-350 whitespace-pre-wrap leading-relaxed">
-                    <span className="block font-bold text-indigo-500 dark:text-indigo-400 mb-2 border-b border-gray-200 dark:border-gray-800 pb-2">Hujjatning jonli ko'rinishi (Live Preview):</span>
+                    <span className="block font-bold text-indigo-500 dark:text-indigo-400 mb-2 border-b border-gray-200 dark:border-gray-800 pb-2">{t('contracts.live_preview')}</span>
                     {selectedTemplateId && (() => {
                       const tpl = templates.find(t => t.id === parseInt(selectedTemplateId));
                       if (!tpl) return '';
@@ -426,14 +428,14 @@ export default function Contracts() {
                   onClick={() => setIsModalOpen(false)}
                   className="px-5 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-white rounded-xl text-sm font-bold transition-all hover:bg-gray-200 dark:hover:bg-gray-600"
                 >
-                  Bekor qilish
+                  {t('contracts.cancel')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-bold transition-all flex items-center space-x-2"
                 >
                   <Save className="w-4 h-4" />
-                  <span>SAQLASH</span>
+                  <span>{t('contracts.save')}</span>
                 </button>
               </div>
             </form>

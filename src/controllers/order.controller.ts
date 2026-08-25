@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { prisma } from '../config/db';
 import { DispenserSimulationService } from '../simulation/dispenser.service';
+import { io } from '../index';
 
 export class OrderController {
   
@@ -65,6 +66,8 @@ export class OrderController {
         }
       });
 
+      io.emit('dataUpdate', { type: 'ORDER_CREATED', order });
+
       res.status(201).json({ message: 'Order created', order });
     } catch (error) {
       console.error('Error creating order:', error);
@@ -128,6 +131,8 @@ export class OrderController {
 
       // Call Mock Service to simulate dispensing
       DispenserSimulationService.startDispensing(updatedOrder.id);
+
+      io.emit('dataUpdate', { type: 'ORDER_CONFIRMED', order: updatedOrder });
 
       res.status(200).json({ message: 'Payment confirmed. Dispensing started.', order: updatedOrder });
     } catch (error) {

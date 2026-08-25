@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSettings } from '../context/SettingsContext';
 import axios from 'axios';
 import { 
   Key, Plus, Trash2, Copy, Check, Terminal, Camera, 
@@ -10,6 +11,7 @@ import { twMerge } from 'tailwind-merge';
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 export default function Developer() {
+  const { t } = useSettings();
   const [activeTab, setActiveTab] = useState('api-keys'); // 'api-keys' | 'telegram'
 
   // Toast State
@@ -89,7 +91,7 @@ export default function Developer() {
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        const res = await axios.get('http://127.0.0.1:3000/api/auth/users');
+        const res = await axios.get(`${axios.defaults.baseURL}/api/auth/users`);
         setEmployees(res.data);
         const initial = {};
         res.data.forEach(emp => {
@@ -113,7 +115,7 @@ export default function Developer() {
   const handleSaveChatId = async (emp) => {
     try {
       const value = chatIds[emp.username] || '';
-      await axios.put(`http://127.0.0.1:3000/api/auth/users/${emp.id}`, {
+      await axios.put(`${axios.defaults.baseURL}/api/auth/users/${emp.id}`, {
         telegramChatId: value
       });
       triggerToast("Telegram Chat ID muvaffaqiyatli saqlandi!");
@@ -137,9 +139,9 @@ export default function Developer() {
       <div className="border-b border-gray-200 dark:border-gray-800 pb-2">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
           <div className="flex items-center space-x-3">
-            <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Dasturchi rejimi</h1>
+            <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">{t('developer.title')}</h1>
             <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
-              Developer Settings
+              {t('developer.badge')}
             </span>
           </div>
         </div>
@@ -154,7 +156,7 @@ export default function Developer() {
                 : "border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400"
             )}
           >
-            API Kalitlar
+            {t('developer.tab_api')}
           </button>
           <button
             onClick={() => setActiveTab('telegram')}
@@ -165,7 +167,7 @@ export default function Developer() {
                 : "border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400"
             )}
           >
-            Telegram Bot Integratsiyasi
+            {t('developer.tab_telegram')}
           </button>
         </div>
       </div>
@@ -174,18 +176,18 @@ export default function Developer() {
       {activeTab === 'api-keys' && (
         <div className="space-y-8">
           <div className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-4xl">
-            LPR kameralari va boshqa tashqi uskunalar tizim integratsiyasidan foydalanishi uchun maxsus ruxsatnomalar yarating va boshqaring.
+            {t('developer.description')}
           </div>
 
           <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
             <h3 className="text-xs font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-4">
-              • YANGI USKUNA QO'SHISH
+              • {t('developer.add_device')}
             </h3>
             
             <form onSubmit={handleCreateKey} className="flex flex-col sm:flex-row items-end gap-4">
               <div className="flex-1 w-full">
                 <label className="block text-xs font-bold text-gray-700 dark:text-gray-450 uppercase tracking-wider mb-2 pl-1">
-                  Uskuna / Kamera nomi
+                  {t('developer.device_name')}
                 </label>
                 <input
                   type="text"
@@ -193,7 +195,7 @@ export default function Developer() {
                   value={deviceName}
                   onChange={(e) => setDeviceName(e.target.value)}
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 text-sm font-semibold"
-                  placeholder="Masalan: Asosiy Darvoza Kamerasi (LPR)"
+                  placeholder={t('developer.placeholder_device')}
                 />
               </div>
               <button
@@ -201,14 +203,14 @@ export default function Developer() {
                 className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white px-6 py-3 rounded-xl font-bold transition-all shadow-md shadow-emerald-600/10 flex items-center justify-center space-x-2 text-sm"
               >
                 <Plus className="w-4 h-4" />
-                <span>YARATISH</span>
+                <span>{t('developer.create_btn')}</span>
               </button>
             </form>
           </div>
 
           <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
             <h3 className="text-xs font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-6">
-              • FAOL USKUNALAR RO'YXATI
+              • {t('developer.active_devices')}
             </h3>
 
             <div className="overflow-x-auto">
@@ -222,10 +224,10 @@ export default function Developer() {
                   <thead>
                     <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm font-semibold">
                       <th className="pb-4 w-12 text-center">#</th>
-                      <th className="pb-4">Uskuna / Kamera nomi</th>
-                      <th className="pb-4">Oxirgi faollik</th>
-                      <th className="pb-4">API Kalit</th>
-                      <th className="pb-4 text-right">Amallar</th>
+                      <th className="pb-4">{t('developer.col_device_name')}</th>
+                      <th className="pb-4">{t('developer.col_last_active')}</th>
+                      <th className="pb-4">{t('developer.col_api_key')}</th>
+                      <th className="pb-4 text-right">{t('developer.col_actions')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">

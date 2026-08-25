@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Zapravka</string>
+    <string name="title_activity_main">Zapravka</string>
+    <string name="package_name">com.zapravka.app</string>
+    <string name="custom_url_scheme">com.zapravka.app</string>
+</resources>

@@ -23,6 +23,8 @@ import MobileEmployees from './pages/MobileEmployees';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SettingsProvider } from './context/SettingsContext';
 import { SalesProvider } from './context/SalesContext';
+import { TreasuryProvider } from './context/TreasuryContext';
+import CashRegister from './pages/CashRegister';
 
 const ProtectedRoute = ({ allowedRoles }) => {
   const { user, loading } = useAuth();
@@ -56,11 +58,11 @@ function AppRoutes() {
           
           <Route element={<ProtectedRoute allowedRoles={['ADMIN', 'CASHIER']} />}>
             <Route path="cashier" element={<Cashier />} />
+            <Route path="settings" element={<Settings />} />
           </Route>
 
           <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
             <Route path="dashboard" element={<Dashboard />} />
-            <Route path="settings" element={<Settings />} />
             <Route path="employees" element={<Employees />} />
             <Route path="finance" element={<Navigate to="reports" replace />} />
             <Route path="finance/transactions" element={<Transactions />} />
@@ -72,6 +74,7 @@ function AppRoutes() {
             <Route path="yuridik/customs" element={<CustomsImport />} />
             <Route path="yuridik/shablonlar" element={<ContractTemplates />} />
             <Route path="yuridik/compliance" element={<ComplianceManager />} />
+            <Route path="finance/cash-register" element={<CashRegister />} />
             <Route path="developer" element={<Developer />} />
           </Route>
         </Route>
@@ -99,9 +102,11 @@ function App() {
       <AuthProvider>
         <SettingsProvider>
           <SalesProvider>
-            <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
-              <AppRoutes />
-            </div>
+            <TreasuryProvider>
+              <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
+                <AppRoutes />
+              </div>
+            </TreasuryProvider>
           </SalesProvider>
         </SettingsProvider>
       </AuthProvider>

@@ -32,7 +32,7 @@ export default function Login() {
         forceMobile = true;
       }
 
-      const response = await axios.post('http://127.0.0.1:3000/api/auth/login', { pinCode: pinToAuthenticate });
+      const response = await axios.post(`${axios.defaults.baseURL}/api/auth/login`, { pinCode: pinToAuthenticate });
       if (response.data && response.data.user) {
         login(response.data.user);
         if (response.data.user.role === 'ADMIN') {
@@ -82,7 +82,7 @@ export default function Login() {
       
       setLoading(true);
       try {
-        const response = await axios.post('http://127.0.0.1:3000/api/auth/login', payload);
+        const response = await axios.post(`${axios.defaults.baseURL}/api/auth/login`, payload);
         if (response.data && response.data.user) {
           login(response.data.user);
           if (response.data.user.role === 'ADMIN') {
@@ -167,7 +167,7 @@ export default function Login() {
               <div className="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div>
                   <label className="block text-sm font-medium text-slate-300 mb-1.5 pl-1">
-                    Foydalanuvchi nomi
+                    Gmail (gmailni yoz)
                   </label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-blue-500 text-slate-500">
@@ -178,14 +178,14 @@ export default function Login() {
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       className="block w-full pl-11 pr-4 py-3.5 border border-slate-700 bg-slate-900/50 text-white rounded-xl placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all shadow-inner"
-                      placeholder="admin"
+                      placeholder="admin@ecogas.uz yoki admin"
                     />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-slate-300 mb-1.5 pl-1">
-                    Parol
+                    Parol (parolini yoz)
                   </label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-blue-500 text-slate-500">
@@ -204,7 +204,7 @@ export default function Login() {
             ) : (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 flex flex-col items-center">
                 <label className="block text-sm font-medium text-slate-300 mb-4">
-                  PIN-kodni kiriting
+                  Pin (pin parol yoz)
                 </label>
                 <div className="relative group w-full max-w-[240px]">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-blue-500 text-slate-500">

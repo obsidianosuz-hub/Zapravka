@@ -52,7 +52,7 @@ export default function Finance() {
     // 1. Fetch live telemetry data
     const fetchLive = async () => {
       try {
-        const res = await axios.get('http://127.0.0.1:3000/api/dashboard/live');
+        const res = await axios.get(`${axios.defaults.baseURL}/api/dashboard/live`);
         setLiveData(res.data);
       } catch (err) {
         console.error("Error fetching live hardware data", err);
@@ -127,8 +127,8 @@ export default function Finance() {
             <Wallet className="w-8 h-8 text-blue-500" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Moliya</h1>
-            <p className="text-gray-500 dark:text-gray-400 mt-2">Moliyaviy hisobotlar va tushumlar nazorati</p>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t('finance')}</h1>
+            <p className="text-gray-500 dark:text-gray-400 mt-2">{t('finance_subtitle')}</p>
           </div>
         </div>
         
@@ -169,7 +169,7 @@ export default function Finance() {
               )}
             >
               <Activity className="w-4 h-4" />
-              <span>Elektr</span>
+              <span>{t('electric')}</span>
             </button>
           </div>
           
@@ -179,7 +179,7 @@ export default function Finance() {
               className="flex items-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-all shadow-sm text-sm"
             >
               <Download className="w-4 h-4 mr-2" />
-              <span>Hisobotni yuklash</span>
+              <span>{t('export_report')}</span>
             </button>
 
             <button className="flex items-center px-4 py-2.5 bg-white dark:bg-gray-800 border-2 border-red-500 text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl font-bold transition-all shadow-sm text-sm">
@@ -229,7 +229,7 @@ export default function Finance() {
               <div className="p-2 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-blue-600 dark:text-blue-400">
                 <Database className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white">Metan Zaxirasi Qoldig'i</h3>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t('methane_storage_remaining')}</h3>
             </div>
             
             <div className="flex flex-col items-center justify-center pb-4">
@@ -240,7 +240,7 @@ export default function Finance() {
                 <div className="h-full bg-blue-500 transition-all duration-1000" style={{ width: '80%' }}></div>
               </div>
               <p className="text-xs text-gray-500 dark:text-gray-400 font-medium text-center">
-                Sig'im to'laligi: <span className="font-bold text-gray-900 dark:text-white">80%</span> (Maks: 6,000 m³)
+                {t('capacity_fullness')}: <span className="font-bold text-gray-900 dark:text-white">80%</span> ({t('max')}: 6,000 m³)
               </p>
             </div>
           </div>
@@ -308,16 +308,16 @@ export default function Finance() {
               <div className="p-2 bg-green-50 dark:bg-green-900/30 rounded-lg text-green-600 dark:text-green-400">
                 <Activity className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white">Elektr Stansiyasi Holati</h3>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t('electric_station_status')}</h3>
             </div>
             <div className="flex flex-col justify-center pb-4 space-y-4">
               <div className="flex justify-between items-center p-3.5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-750">
-                <span className="font-semibold text-gray-800 dark:text-gray-200">Quvvatlash Porti #1</span>
-                <span className="text-xs px-2.5 py-1 rounded-full font-bold bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400">FAOL</span>
+                <span className="font-semibold text-gray-800 dark:text-gray-200">{t('charging_port')} #1</span>
+                <span className="text-xs px-2.5 py-1 rounded-full font-bold bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400">{t('active')}</span>
               </div>
               <div className="flex justify-between items-center p-3.5 bg-gray-55/50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-750">
-                <span className="font-semibold text-gray-800 dark:text-gray-200">Quvvatlash Porti #2</span>
-                <span className="text-xs px-2.5 py-1 rounded-full font-bold bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400">FAOL</span>
+                <span className="font-semibold text-gray-800 dark:text-gray-200">{t('charging_port')} #2</span>
+                <span className="text-xs px-2.5 py-1 rounded-full font-bold bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400">{t('active')}</span>
               </div>
             </div>
           </div>
@@ -327,7 +327,7 @@ export default function Finance() {
               <div className="p-2 bg-green-50 dark:bg-green-900/30 rounded-lg text-green-600 dark:text-green-400">
                 <TrendingUp className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white">Bugungi Elektr Sarfi</h3>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t('today_electric_consumption')}</h3>
             </div>
             <div className="flex flex-col items-center justify-center pb-4">
               <span className="text-4xl font-black text-gray-900 dark:text-white mb-6">
@@ -337,7 +337,7 @@ export default function Finance() {
                 <div className="h-full bg-green-500 transition-all duration-1000" style={{ width: '45%' }}></div>
               </div>
               <p className="text-xs text-gray-500 dark:text-gray-400 font-medium text-center">
-                Kundalik yuklama: <span className="font-bold text-gray-900 dark:text-white">45%</span> (Maks: 700 kW)
+                {t('daily_load')}: <span className="font-bold text-gray-900 dark:text-white">45%</span> ({t('max')}: 700 kW)
               </p>
             </div>
           </div>
@@ -348,7 +348,7 @@ export default function Finance() {
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
           <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-            {t('price_mgmt')} ({activeTab === 'gas' ? t('gas') : activeTab === 'petrol' ? t('petrol') : 'Elektr'})
+            {t('price_mgmt')} ({activeTab === 'gas' ? t('gas') : activeTab === 'petrol' ? t('petrol') : t('electric')})
           </h3>
         </div>
         
@@ -362,7 +362,7 @@ export default function Finance() {
               AI_95: 'AI-95 (1 L)',
               AI_98: 'AI-98 (1 L)',
               AI_100: 'AI-100 (1 L)',
-              ELECTRIC: 'Elektr (1 kW)'
+              ELECTRIC: `${t('electric')} (1 kW)`
             };
             return (
               <div key={type} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900/50 rounded-xl border border-gray-100 dark:border-gray-700">
@@ -402,7 +402,7 @@ export default function Finance() {
       {/* Detailed Financial Reports & Transactions */}
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white">Batafsil Hisobotlar va Tranzaksiyalar</h3>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t('detailed_reports')}</h3>
           
           {/* Segmented Control for Payment Type Filter */}
           <div className="flex bg-gray-100 dark:bg-gray-900 p-1 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 w-fit">
@@ -417,7 +417,7 @@ export default function Finance() {
                     : "text-gray-500 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200"
                 )}
               >
-                {type}
+                {type === 'Hammasi' ? t('all') : type === 'Karta' ? t('card') : type === 'Naqd pul' ? t('cash') : t('mixed')}
               </button>
             ))}
           </div>
@@ -427,11 +427,11 @@ export default function Finance() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-400 text-sm font-semibold">
-                <th className="pb-4">Sana va Vaqt</th>
-                <th className="pb-4">Yoqilg'i turi</th>
-                <th className="pb-4">Hajmi</th>
-                <th className="pb-4 text-right">Umumiy summa</th>
-                <th className="pb-4 pl-8">To'lov turi</th>
+                <th className="pb-4">{t('date_time')}</th>
+                <th className="pb-4">{t('fuel_type')}</th>
+                <th className="pb-4">{t('volume')}</th>
+                <th className="pb-4 text-right">{t('total_amount')}</th>
+                <th className="pb-4 pl-8">{t('payment_method')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">

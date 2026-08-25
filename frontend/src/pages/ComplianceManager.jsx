@@ -4,10 +4,12 @@ import {
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import { useSettings } from '../context/SettingsContext';
 
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 export default function ComplianceManager() {
+  const { t } = useSettings();
   const [permits, setPermits] = useState(() => {
     const saved = localStorage.getItem('legalPermits');
     if (saved) return JSON.parse(saved);
@@ -48,9 +50,9 @@ export default function ComplianceManager() {
   };
 
   const getStatus = (daysLeft) => {
-    if (daysLeft <= 0) return { label: "Muddati o'tgan", color: "bg-red-50 text-red-600 border-red-100 dark:bg-red-950/20 dark:text-red-400 dark:border-red-900/30", type: 'expired' };
-    if (daysLeft <= 30) return { label: "Muddati tugayapti", color: "bg-amber-50 text-amber-600 border-amber-100 dark:bg-amber-950/20 dark:text-amber-400 dark:border-amber-900/30", type: 'expiring' };
-    return { label: "Amalda", color: "bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-950/20 dark:text-emerald-400 dark:border-emerald-900/30", type: 'active' };
+    if (daysLeft <= 0) return { label: t('compliance.status_expired'), color: "bg-red-50 text-red-600 border-red-100 dark:bg-red-950/20 dark:text-red-400 dark:border-red-900/30", type: 'expired' };
+    if (daysLeft <= 30) return { label: t('compliance.status_expiring'), color: "bg-amber-50 text-amber-600 border-amber-100 dark:bg-amber-950/20 dark:text-amber-400 dark:border-amber-900/30", type: 'expiring' };
+    return { label: t('compliance.status_active'), color: "bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-950/20 dark:text-emerald-400 dark:border-emerald-900/30", type: 'active' };
   };
 
   const handleSave = (e) => {
@@ -74,15 +76,15 @@ export default function ComplianceManager() {
     setIssuer('');
     setExpiryDate('');
     setIsModalOpen(false);
-    triggerToast("Hujjat muvaffaqiyatli saqlandi!");
+    triggerToast(t('compliance.toast_add'));
   };
 
   const handleDelete = (id) => {
-    if (window.confirm("Ushbu hujjatni ro'yxatdan o'chirib tashlamoqchimisiz?")) {
+    if (window.confirm(t('compliance.confirm_del'))) {
       const updated = permits.filter(p => p.id !== id);
       setPermits(updated);
       localStorage.setItem('legalPermits', JSON.stringify(updated));
-      triggerToast("Hujjat o'chirildi.");
+      triggerToast(t('compliance.toast_delete'));
     }
   };
 
@@ -113,9 +115,9 @@ export default function ComplianceManager() {
       <div className="border-b border-gray-200 dark:border-gray-800 pb-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Litsenziya va Ruxsatnomalar</h1>
+            <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">{t('compliance.title')}</h1>
             <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
-              Muvofiqlik
+              {t('compliance.badge')}
             </span>
           </div>
           <button
@@ -123,11 +125,11 @@ export default function ComplianceManager() {
             className="flex items-center justify-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-xl font-bold transition-all shadow-lg shadow-indigo-600/20 active:scale-[0.98] w-fit text-sm"
           >
             <Plus className="w-4 h-4" />
-            <span>Yangi Hujjat Biriktirish</span>
+            <span>{t('compliance.add_btn')}</span>
           </button>
         </div>
         <p className="text-gray-650 dark:text-gray-350 mt-2 max-w-3xl text-sm leading-relaxed">
-          Yoqilg'i quyish shoxobchasining faoliyati uchun zarur bo'lgan davlat ruxsatnomalari, yong'in xavfsizligi sertifikatlari va metrologik qiyoslash muddatlarini nazorat qilish.
+          {t('compliance.desc')}
         </p>
       </div>
 
@@ -136,18 +138,18 @@ export default function ComplianceManager() {
         <div className="bg-red-500/10 border border-red-500/20 rounded-3xl p-5 text-red-500 space-y-3">
           <div className="flex items-center space-x-2 font-black text-sm uppercase tracking-wider">
             <AlertCircle className="w-5 h-5 animate-pulse text-red-500" />
-            <span>METROLOGIYA VA XAVFSIZLIK OGOHLANTIRISHLARI</span>
+            <span>{t('compliance.alert_title')}</span>
           </div>
           <ul className="text-xs space-y-2 list-disc list-inside font-semibold leading-relaxed">
             {expiredOrExpiring.map(p => (
               <li key={p.id}>
                 {p.status.type === 'expired' ? (
                   <span>
-                    MUTLAQ MUDDATI O'TGAN: <strong className="underline">{p.name}</strong> muddati o'tgan! (Amal qilish sanasi: {p.expiryDate}).
+                    {t('compliance.expired')}: <strong className="underline">{p.name}</strong> {t('compliance.expired_text')}{p.expiryDate}).
                   </span>
                 ) : (
                   <span>
-                    Yaqinda tugaydi: <strong className="underline">{p.name}</strong> tugashiga <strong className="text-amber-500">{p.daysLeft} kun</strong> qoldi!
+                    {t('compliance.expiring_soon')}: <strong className="underline">{p.name}</strong> {t('compliance.expiring_text')} <strong className="text-amber-500">{p.daysLeft} {t('compliance.days_left')}</strong>
                   </span>
                 )}
               </li>
@@ -161,7 +163,7 @@ export default function ComplianceManager() {
         {/* Active Permits */}
         <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Faol Hujjatlar</p>
+            <p className="text-xs font-black text-gray-400 uppercase tracking-widest">{t('compliance.stat_active')}</p>
             <h3 className="text-2xl font-black text-gray-900 dark:text-white">{activeCount}</h3>
           </div>
           <div className="p-3 bg-emerald-500/10 text-emerald-500 rounded-2xl">
@@ -172,7 +174,7 @@ export default function ComplianceManager() {
         {/* Expiring Soon */}
         <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Muddati tugayotganlar</p>
+            <p className="text-xs font-black text-gray-400 uppercase tracking-widest">{t('compliance.stat_expiring')}</p>
             <h3 className="text-2xl font-black text-amber-500">{expiringCount}</h3>
           </div>
           <div className="p-3 bg-amber-500/10 text-amber-500 rounded-2xl">
@@ -183,7 +185,7 @@ export default function ComplianceManager() {
         {/* Expired */}
         <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-black text-gray-400 uppercase tracking-widest">Muddati o'tganlar</p>
+            <p className="text-xs font-black text-gray-400 uppercase tracking-widest">{t('compliance.stat_expired')}</p>
             <h3 className="text-2xl font-black text-red-500">{expiredCount}</h3>
           </div>
           <div className="p-3 bg-red-500/10 text-red-500 rounded-2xl">
@@ -195,27 +197,27 @@ export default function ComplianceManager() {
       {/* Permits Table */}
       <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <h3 className="text-xs font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-6">
-          • RUXSATNOMALAR VA METROLOGIYA RO'YXATI
+          • {t('compliance.list_title')}
         </h3>
 
         <div className="overflow-x-auto">
           {permits.length === 0 ? (
             <div className="text-center py-16 text-gray-600 dark:text-gray-450 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl">
               <Award className="w-12 h-12 mx-auto mb-3 opacity-20" />
-              <p className="font-semibold text-sm">Hozircha birorta sertifikat yoki litsenziya kiritilmagan.</p>
+              <p className="font-semibold text-sm">{t('compliance.empty')}</p>
             </div>
           ) : (
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm font-semibold">
                   <th className="pb-4 w-12 text-center">#</th>
-                  <th className="pb-4">Hujjat / Sertifikat Nomi</th>
-                  <th className="pb-4">Toifasi</th>
-                  <th className="pb-4">Berilgan Tashkilot</th>
-                  <th className="pb-4">Amal Qilish Muddati</th>
-                  <th className="pb-4">Status</th>
-                  <th className="pb-4 text-center">Fayl</th>
-                  <th className="pb-4 text-right">Amallar</th>
+                  <th className="pb-4">{t('compliance.col_name')}</th>
+                  <th className="pb-4">{t('compliance.col_type')}</th>
+                  <th className="pb-4">{t('compliance.col_issuer')}</th>
+                  <th className="pb-4">{t('compliance.col_expiry')}</th>
+                  <th className="pb-4">{t('compliance.col_status')}</th>
+                  <th className="pb-4 text-center">{t('compliance.col_file')}</th>
+                  <th className="pb-4 text-right">{t('compliance.col_actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
@@ -288,7 +290,7 @@ export default function ComplianceManager() {
             <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-700/50">
               <h3 className="text-xl font-bold flex items-center space-x-2">
                 <ShieldCheck className="w-5 h-5 text-indigo-500" />
-                <span>Yangi Hujjat Biriktirish</span>
+                <span>{t('compliance.modal_title')}</span>
               </h3>
               <button 
                 onClick={() => setIsModalOpen(false)}
@@ -300,7 +302,7 @@ export default function ComplianceManager() {
 
             <form onSubmit={handleSave} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Hujjat Nomi</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('compliance.form_name')}</label>
                 <input
                   type="text"
                   required
@@ -313,7 +315,7 @@ export default function ComplianceManager() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Toifasi</label>
+                  <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('compliance.form_type')}</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
@@ -325,7 +327,7 @@ export default function ComplianceManager() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Bergan Tashkilot</label>
+                  <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('compliance.form_issuer')}</label>
                   <input
                     type="text"
                     required
@@ -338,7 +340,7 @@ export default function ComplianceManager() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Amal Qilish Muddati</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('compliance.form_expiry')}</label>
                 <input
                   type="date"
                   required
@@ -350,8 +352,8 @@ export default function ComplianceManager() {
 
               <div className="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl p-6 text-center cursor-pointer hover:border-indigo-400 transition-colors">
                 <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p className="text-xs font-bold text-gray-500 dark:text-gray-400">Hujjat skanerini yuklang (PDF)</p>
-                <p className="text-[10px] text-gray-400 mt-1">Maksimal hajm 10MB</p>
+                <p className="text-xs font-bold text-gray-500 dark:text-gray-400">{t('compliance.form_upload')}</p>
+                <p className="text-[10px] text-gray-400 mt-1">{t('compliance.form_size')}</p>
               </div>
 
               <div className="flex justify-end space-x-3 pt-4 border-t border-gray-100 dark:border-gray-700/50">
@@ -360,14 +362,14 @@ export default function ComplianceManager() {
                   onClick={() => setIsModalOpen(false)}
                   className="px-5 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-white rounded-xl text-sm font-bold transition-all hover:bg-gray-200 dark:hover:bg-gray-600"
                 >
-                  Bekor qilish
+                  {t('compliance.cancel')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-bold transition-all flex items-center space-x-2"
                 >
                   <Save className="w-4 h-4" />
-                  <span>SAQLASH</span>
+                  <span>{t('compliance.save')}</span>
                 </button>
               </div>
             </form>

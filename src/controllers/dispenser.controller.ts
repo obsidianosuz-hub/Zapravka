@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { prisma } from '../config/db';
+import { io } from '../index';
 
 export class DispenserController {
   
@@ -38,6 +39,8 @@ export class DispenserController {
         where: { dispenserNumber },
         data: { status: status as any }
       });
+
+      io.emit('dataUpdate', { type: 'DISPENSER_STATUS_UPDATED', dispenser: updated });
 
       res.status(200).json({ message: 'Status updated', dispenser: updated });
     } catch (error) {
@@ -106,6 +109,8 @@ export class DispenserController {
         include: { fuelType: true }
       });
 
+      io.emit('dataUpdate', { type: 'DISPENSER_CREATED', dispenser });
+
       res.status(201).json({ message: 'Kalonka qo\'shildi', dispenser });
     } catch (error) {
       console.error('Error creating dispenser:', error);
@@ -121,6 +126,9 @@ export class DispenserController {
     try {
       const dispenserNumber = parseInt(req.params.number as string, 10);
       await prisma.dispenser.delete({ where: { dispenserNumber } });
+      
+      io.emit('dataUpdate', { type: 'DISPENSER_DELETED', dispenserNumber });
+
       res.status(200).json({ message: 'Kalonka o\'chirildi' });
     } catch (error) {
       console.error('Error deleting dispenser:', error);
@@ -158,6 +166,8 @@ export class DispenserController {
           status: 'COMPLETED'
         }
       });
+
+      io.emit('dataUpdate', { type: 'MOCK_ORDER_CREATED', order });
 
       res.status(201).json({ message: 'Mock order created successfully', order });
     } catch (error) {

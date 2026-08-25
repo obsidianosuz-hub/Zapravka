@@ -101,7 +101,7 @@ export default function Cashier() {
       
       const resetTimer = setTimeout(async () => {
         try {
-          await axios.put(`http://127.0.0.1:3000/api/dispensers/${dispNumber}/status`, { status: 'IDLE' });
+          await axios.put(`${axios.defaults.baseURL}/api/dispensers/${dispNumber}/status`, { status: 'IDLE' });
           setSuccessState(prev => {
             const newState = { ...prev };
             delete newState[dispNumber];
@@ -112,7 +112,7 @@ export default function Cashier() {
             delete newState[dispNumber];
             return newState;
           });
-          const liveRes = await axios.get('http://127.0.0.1:3000/api/dashboard/live');
+          const liveRes = await axios.get(`${axios.defaults.baseURL}/api/dashboard/live`);
           setDispensers(liveRes.data.dispensers || []);
         } catch (err) {
           console.error("Error resetting dispenser status:", err);
@@ -127,7 +127,7 @@ export default function Cashier() {
 
   // Load branches, corporate clients and check active shift on mount
   useEffect(() => {
-    axios.get('http://127.0.0.1:3000/api/branches')
+    axios.get(`${axios.defaults.baseURL}/api/branches`)
       .then(res => {
         setBranches(res.data.branches || []);
         if (res.data.branches?.length > 0) {
@@ -136,10 +136,10 @@ export default function Cashier() {
       })
       .catch(console.error);
 
-    axios.get('http://127.0.0.1:3000/api/orders')
+    axios.get(`${axios.defaults.baseURL}/api/orders`)
       .then(() => {
         // Just warm up B2B clients
-        axios.get('http://127.0.0.1:3000/api/orders') // we can mock B2B clients list
+        axios.get(`${axios.defaults.baseURL}/api/orders`) // we can mock B2B clients list
           .then(() => {
             setCorporateClients([
               { id: 1, name: 'Yandex Taxi Park', balance: 10000000 },
@@ -153,7 +153,7 @@ export default function Cashier() {
   // Fetch active shift when branch or user changes
   useEffect(() => {
     if (selectedBranchId && user?.username) {
-      axios.get(`http://127.0.0.1:3000/api/shifts/active?branchId=${selectedBranchId}&cashierName=${user.username}`)
+      axios.get(`${axios.defaults.baseURL}/api/shifts/active?branchId=${selectedBranchId}&cashierName=${user.username}`)
         .then(res => {
           setActiveShift(res.data.activeShift || null);
         })
@@ -167,12 +167,12 @@ export default function Cashier() {
     if (clickModalOpen && clickOrderDetails?.orderId && pollingStatus === 'pending') {
       const checkStatus = async () => {
         try {
-          const statusRes = await axios.get(`http://127.0.0.1:3000/api/payment/status/${clickOrderDetails.orderId}`);
+          const statusRes = await axios.get(`${axios.defaults.baseURL}/api/payment/status/${clickOrderDetails.orderId}`);
           if (statusRes.data.status === 'COMPLETED') {
             setPollingStatus('success');
             
             // Confirm order for click payment
-            await axios.post('http://127.0.0.1:3000/api/orders/confirm', { orderId: clickOrderDetails.orderId }).catch(console.error);
+            await axios.post(`${axios.defaults.baseURL}/api/orders/confirm`, { orderId: clickOrderDetails.orderId }).catch(console.error);
 
             // Record transaction in Global State
             const d = dispensers.find(x => x.dispenserNumber === clickOrderDetails.dispenserNumber);
@@ -190,7 +190,7 @@ export default function Cashier() {
 
             triggerDispenserSimulation(clickOrderDetails.dispenserNumber, clickOrderDetails.volume, clickOrderDetails.amount);
             
-            const liveRes = await axios.get('http://127.0.0.1:3000/api/dashboard/live');
+            const liveRes = await axios.get(`${axios.defaults.baseURL}/api/dashboard/live`);
             setDispensers(liveRes.data.dispensers || []);
             
             setTimeout(() => {
@@ -217,7 +217,7 @@ export default function Cashier() {
   useEffect(() => {
     const fetchLive = async () => {
       try {
-        const res = await axios.get('http://127.0.0.1:3000/api/dashboard/live');
+        const res = await axios.get(`${axios.defaults.baseURL}/api/dashboard/live`);
         setDispensers(res.data.dispensers || []);
       } catch (err) {
         console.error("Failed to fetch live data", err);
@@ -225,7 +225,16 @@ export default function Cashier() {
     };
     fetchLive();
     const interval = setInterval(fetchLive, 5000);
-    return () => clearInterval(interval);
+    
+    const onDataUpdate = () => {
+      fetchLive();
+    };
+    window.addEventListener('app-data-update', onDataUpdate);
+    
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('app-data-update', onDataUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -235,7 +244,7 @@ export default function Cashier() {
         setTimeout(() => {
           setSuccessState(prev => ({ ...prev, [d.dispenserNumber]: true }));
           setTimeout(() => {
-            axios.put(`http://127.0.0.1:3000/api/dispensers/${d.dispenserNumber}/status`, { status: 'IDLE' }).catch(console.error);
+            axios.put(`${axios.defaults.baseURL}/api/dispensers/${d.dispenserNumber}/status`, { status: 'IDLE' }).catch(console.error);
             setDispensers(prev => prev.map(disp => disp.dispenserNumber === d.dispenserNumber ? { ...disp, status: 'IDLE' } : disp));
             setSuccessState(prev => {
               const copy = { ...prev };
@@ -305,7 +314,7 @@ export default function Cashier() {
   const handleOpenShiftSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://127.0.0.1:3000/api/shifts/open', {
+      const res = await axios.post(`${axios.defaults.baseURL}/api/shifts/open`, {
         branchId: parseInt(selectedBranchId),
         cashierName: user.username,
         startCash: parseFloat(startCash),
@@ -323,7 +332,7 @@ export default function Cashier() {
   const handleCloseShiftSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://127.0.0.1:3000/api/shifts/close', {
+      const res = await axios.post(`${axios.defaults.baseURL}/api/shifts/close`, {
         shiftId: activeShift.id,
         endCash: parseFloat(endCash),
         endCounter: parseFloat(endCounter),
@@ -358,7 +367,7 @@ export default function Cashier() {
     setMessage(null);
 
     try {
-      const createRes = await axios.post('http://127.0.0.1:3000/api/orders/create', {
+      const createRes = await axios.post(`${axios.defaults.baseURL}/api/orders/create`, {
         dispenserId: selectedDispenser.id,
         fuelTypeId: selectedDispenser.fuelTypeId,
         volume: parseFloat(volume),
@@ -370,7 +379,7 @@ export default function Cashier() {
       const orderId = createRes.data.order.id;
 
       // Confirm the order so the backend transitions it to COMPLETED and adds it to Dashboard stats
-      await axios.post('http://127.0.0.1:3000/api/orders/confirm', { 
+      await axios.post(`${axios.defaults.baseURL}/api/orders/confirm`, { 
         orderId,
         terminalId: paymentType === 'BANK_CARD' ? "TERM-1234" : undefined 
       });
@@ -393,7 +402,7 @@ export default function Cashier() {
         parseFloat(amount)
       );
       
-      const liveRes = await axios.get('http://127.0.0.1:3000/api/dashboard/live');
+      const liveRes = await axios.get(`${axios.defaults.baseURL}/api/dashboard/live`);
       setDispensers(liveRes.data.dispensers || []);
 
       setMessage({ type: 'success', text: `Buyurtma muvaffaqiyatli qabul qilindi. Kalonka #${selectedDispenser.dispenserNumber} yoqildi!` });
@@ -414,7 +423,7 @@ export default function Cashier() {
     if (!newNumber) return;
 
     try {
-      const res = await axios.post('http://127.0.0.1:3000/api/dispensers', {
+      const res = await axios.post(`${axios.defaults.baseURL}/api/dispensers`, {
         dispenserNumber: parseInt(newNumber, 10),
         fuelCategory: newType
       });
@@ -431,7 +440,7 @@ export default function Cashier() {
     e.preventDefault();
     if (window.confirm(`${dispenserNumber}-kalonkani o'chirishni xohlaysizmi?`)) {
       try {
-        await axios.delete(`http://127.0.0.1:3000/api/dispensers/${dispenserNumber}`);
+        await axios.delete(`${axios.defaults.baseURL}/api/dispensers/${dispenserNumber}`);
         setDispensers(prev => prev.filter(d => d.dispenserNumber !== dispenserNumber));
         if (selectedDispenser?.dispenserNumber === dispenserNumber) {
           setSelectedDispenser(null);
@@ -449,8 +458,8 @@ export default function Cashier() {
     
     const newStatus = dispenser.status === 'OFFLINE' ? 'IDLE' : 'OFFLINE';
     try {
-      await axios.put(`http://127.0.0.1:3000/api/dispensers/${dispenser.dispenserNumber}/status`, { status: newStatus });
-      const liveRes = await axios.get('http://127.0.0.1:3000/api/dashboard/live');
+      await axios.put(`${axios.defaults.baseURL}/api/dispensers/${dispenser.dispenserNumber}/status`, { status: newStatus });
+      const liveRes = await axios.get(`${axios.defaults.baseURL}/api/dashboard/live`);
       setDispensers(liveRes.data.dispensers || []);
       
       if (newStatus === 'OFFLINE' && selectedDispenser?.dispenserNumber === dispenser.dispenserNumber) {
@@ -490,8 +499,8 @@ export default function Cashier() {
                   <Wallet className="w-8 h-8 text-emerald-500" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Kalonkalar</h2>
-                  <p className="text-gray-500 dark:text-gray-400 mt-1">Sotuvni amalga oshirish</p>
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{t('dispensers_title') || 'Kalonkalar'}</h2>
+                  <p className="text-gray-500 dark:text-gray-400 mt-1">{t('dispensers_subtitle') || 'Sotuvni amalga oshirish'}</p>
                 </div>
               </div>
               
@@ -503,7 +512,7 @@ export default function Cashier() {
                     navFilter === 'gas' ? "bg-blue-600 text-white border-blue-600" : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400"
                   )}
                 >
-                  <span>🔵</span><span>Gaz</span>
+                  <span>🔵</span><span>{t('gas') || 'Gaz'}</span>
                 </button>
                 <button
                   onClick={() => setNavFilter('petrol')}
@@ -512,7 +521,7 @@ export default function Cashier() {
                     navFilter === 'petrol' ? "bg-amber-500 text-white border-amber-500" : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400"
                   )}
                 >
-                  <span>⛽</span><span>Benzin</span>
+                  <span>⛽</span><span>{t('petrol') || 'Benzin'}</span>
                 </button>
                 <button
                   onClick={() => setNavFilter('electric')}
@@ -521,7 +530,7 @@ export default function Cashier() {
                     navFilter === 'electric' ? "bg-green-600 text-white border-green-600" : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400"
                   )}
                 >
-                  <span>⚡</span><span>Elektr</span>
+                  <span>⚡</span><span>{t('electric') || 'Elektr'}</span>
                 </button>
                 <button
                   onClick={() => {
@@ -531,7 +540,7 @@ export default function Cashier() {
                   className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-medium transition-colors shadow-sm"
                 >
                   <Plus className="w-5 h-5" />
-                  <span>Kalonka Qo'shish</span>
+                  <span>{t('add_dispenser') || "Kalonka Qo'shish"}</span>
                 </button>
               </div>
             </div>
@@ -554,16 +563,16 @@ export default function Cashier() {
                       : (d.status !== 'OFFLINE' && "border-gray-150 dark:border-gray-800 bg-white dark:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-700")
                   )}
                 >
-                  <div className="flex items-start justify-between w-full">
+                  <div className="flex items-start justify-between w-full flex-wrap gap-2">
                     <div>
-                      <h3 className="text-3xl font-black text-gray-900 dark:text-white">#{d.dispenserNumber}</h3>
-                      <p className="text-xs text-gray-500 dark:text-slate-400 font-semibold mt-1">
+                      <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">#{d.dispenserNumber}</h3>
+                      <p className="text-[10px] sm:text-xs text-gray-500 dark:text-slate-400 font-semibold mt-1 uppercase">
                         {d.fuelType?.name || d.fuelType?.category}
                       </p>
                     </div>
                     
                     {/* Right: Actions & Status Badge Cluster */}
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {/* Red Power Icon Button */}
                       <button
                         type="button"
@@ -591,21 +600,21 @@ export default function Cashier() {
                       {/* Status Badge */}
                       {d.status === 'OFFLINE' ? (
                         <span className="px-2.5 py-1 text-[11px] font-bold rounded-lg border bg-red-500/10 text-red-400 border-red-500/30 whitespace-nowrap shrink-0">
-                          O'CHIRILGAN
+                          {t('status_offline') || "O'CHIRILGAN"}
                         </span>
                       ) : d.status === "BUSY" && !successState[d.dispenserNumber] ? (
                         <span className="px-2.5 py-1 text-[11px] font-bold rounded-lg border bg-amber-500/10 text-amber-400 border-amber-500/30 flex items-center gap-1.5 whitespace-nowrap shrink-0 animate-pulse">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-                          QUYILMOQDA
+                          {t('status_fueling') || "QUYILMOQDA"}
                         </span>
                       ) : successState[d.dispenserNumber] ? (
                         <span className="px-2.5 py-1 text-[11px] font-bold rounded-lg border bg-blue-500/10 text-blue-400 border-blue-500/30 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                           <CheckCircle2 className="w-3 h-3"/>
-                          YAKUNLANDI
+                          {t('status_completed') || "YAKUNLANDI"}
                         </span>
                       ) : (
                         <span className="px-2.5 py-1 text-[11px] font-bold rounded-lg border bg-emerald-500/10 text-emerald-400 border-emerald-500/30 whitespace-nowrap shrink-0">
-                          BO'SH
+                          {t('status_idle') || "BO'SH"}
                         </span>
                       )}
                     </div>
@@ -614,21 +623,21 @@ export default function Cashier() {
                   {/* Live Fueling Animation Block */}
                   {(d.status === 'BUSY' || successState[d.dispenserNumber]) && liveFueling[d.dispenserNumber] && (
                     <div className={cn(
-                      "mt-4 p-3 rounded-xl border flex justify-between items-center w-full transition-all",
+                      "mt-4 p-2.5 sm:p-3 rounded-xl border flex flex-col xl:flex-row justify-between items-start xl:items-center w-full transition-all gap-2",
                       successState[d.dispenserNumber] 
                         ? "bg-blue-50 dark:bg-blue-900/10 border-blue-200 dark:border-blue-800/30" 
                         : "bg-amber-50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-800/30 animate-pulse"
                     )}>
-                      <div className="flex flex-col">
-                        <span className={cn("text-xs font-semibold mb-0.5", successState[d.dispenserNumber] ? "text-blue-600/70 dark:text-blue-500/70" : "text-amber-600/70 dark:text-amber-500/70")}>MIQDOR</span>
-                        <span className={cn("text-lg font-bold", successState[d.dispenserNumber] ? "text-blue-700 dark:text-blue-500" : "text-amber-700 dark:text-amber-500")}>
+                      <div className="flex flex-col w-full xl:w-auto">
+                        <span className={cn("text-[10px] sm:text-xs font-semibold mb-0.5", successState[d.dispenserNumber] ? "text-blue-600/70 dark:text-blue-500/70" : "text-amber-600/70 dark:text-amber-500/70")}>{t('volume') || 'MIQDOR'}</span>
+                        <span className={cn("text-base sm:text-lg font-bold", successState[d.dispenserNumber] ? "text-blue-700 dark:text-blue-500" : "text-amber-700 dark:text-amber-500")}>
                           {liveFueling[d.dispenserNumber].currentVolume.toFixed(2)} {d.fuelType?.category === 'METHANE' ? 'm³' : 'L'}
                         </span>
                       </div>
-                      <div className={cn("h-8 w-px", successState[d.dispenserNumber] ? "bg-blue-200 dark:bg-blue-800/30" : "bg-amber-200 dark:bg-amber-800/30")}></div>
-                      <div className="flex flex-col text-right">
-                        <span className={cn("text-xs font-semibold mb-0.5", successState[d.dispenserNumber] ? "text-blue-600/70 dark:text-blue-500/70" : "text-amber-600/70 dark:text-amber-500/70")}>SUMMA</span>
-                        <span className={cn("text-lg font-bold", successState[d.dispenserNumber] ? "text-blue-700 dark:text-blue-500" : "text-amber-700 dark:text-amber-500")}>
+                      <div className={cn("hidden xl:block h-8 w-px", successState[d.dispenserNumber] ? "bg-blue-200 dark:bg-blue-800/30" : "bg-amber-200 dark:bg-amber-800/30")}></div>
+                      <div className="flex flex-col w-full xl:w-auto text-left xl:text-right">
+                        <span className={cn("text-[10px] sm:text-xs font-semibold mb-0.5", successState[d.dispenserNumber] ? "text-blue-600/70 dark:text-blue-500/70" : "text-amber-600/70 dark:text-amber-500/70")}>{t('total_amount') || 'SUMMA'}</span>
+                        <span className={cn("text-base sm:text-lg font-bold", successState[d.dispenserNumber] ? "text-blue-700 dark:text-blue-500" : "text-amber-700 dark:text-amber-500")}>
                           {Math.round(liveFueling[d.dispenserNumber].currentAmount).toLocaleString()} UZS
                         </span>
                       </div>
@@ -643,22 +652,22 @@ export default function Cashier() {
           {/* Checkout Right Side form */}
           <div className="lg:col-span-1">
             <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-3xl p-6 shadow-sm space-y-6">
-              <h3 className="text-lg font-bold text-gray-950 dark:text-white">Buyurtma berish</h3>
+              <h3 className="text-lg font-bold text-gray-950 dark:text-white">{t('place_order') || 'Buyurtma berish'}</h3>
               
               {!selectedDispenser ? (
                 <div className="py-12 text-center text-slate-400">
                   <Play className="w-12 h-12 mx-auto mb-3 opacity-20" />
-                  <p className="text-sm font-semibold">Buyurtma berish uchun kalonkani tanlang</p>
+                  <p className="text-sm font-semibold">{t('select_dispenser_prompt') || 'Buyurtma berish uchun kalonkani tanlang'}</p>
                 </div>
               ) : (
                 <form onSubmit={handleCheckout} className="space-y-4">
                   <div className="p-4 bg-slate-50 dark:bg-gray-900 rounded-2xl space-y-1">
-                    <span className="text-xs text-slate-400 block">Tanlangan kalonka</span>
+                    <span className="text-xs text-slate-400 block">{t('selected_dispenser') || 'Tanlangan kalonka'}</span>
                     <strong className="text-lg text-gray-900 dark:text-white font-black">Kalonka #{selectedDispenser.dispenserNumber} ({selectedDispenser.fuelType?.name})</strong>
                   </div>
 
                   <div className="space-y-3">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-350">Hajm ({unit})</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-350">{t('volume') || 'Hajm'} ({unit})</label>
                     <input
                       type="number"
                       step="0.01"
@@ -673,7 +682,7 @@ export default function Cashier() {
                   </div>
 
                   <div className="space-y-3">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-350">Summa (UZS)</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-350">{t('total_amount') || 'Summa'} (UZS)</label>
                     <input
                       type="number"
                       min="0"
@@ -688,7 +697,7 @@ export default function Cashier() {
 
                   {/* Payment Type Selection */}
                   <div className="space-y-3">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-350">To'lov usuli</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-350">{t('payment_method') || "To'lov usuli"}</label>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -698,7 +707,7 @@ export default function Cashier() {
                           paymentType === 'CASH' ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700"
                         )}
                       >
-                        Naqd
+                        {t('cash') || "Naqd"}
                       </button>
                       <button
                         type="button"
@@ -708,7 +717,7 @@ export default function Cashier() {
                           paymentType === 'BANK_CARD' ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700"
                         )}
                       >
-                        Karta
+                        {t('card') || "Karta"}
                       </button>
                       <button
                         type="button"
@@ -728,7 +737,7 @@ export default function Cashier() {
                           paymentType === 'MIXED' ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700"
                         )}
                       >
-                        Aralash
+                        {t('mixed_payment') || "Aralash"}
                       </button>
                     </div>
                   </div>
@@ -736,7 +745,7 @@ export default function Cashier() {
                   {paymentType === 'MIXED' && (
                     <div className="grid grid-cols-2 gap-2 bg-slate-50 dark:bg-gray-900 p-3 rounded-xl">
                       <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Naqd (UZS)</label>
+                        <label className="block text-xs font-bold text-slate-400 mb-1">{t('cash') || "Naqd"} (UZS)</label>
                         <input
                           type="number"
                           min="0"
@@ -748,7 +757,7 @@ export default function Cashier() {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Karta (UZS)</label>
+                        <label className="block text-xs font-bold text-slate-400 mb-1">{t('card') || "Karta"} (UZS)</label>
                         <input
                           type="number"
                           min="0"
@@ -776,7 +785,7 @@ export default function Cashier() {
                     disabled={isSubmitting || !amount}
                     className="w-full py-4 bg-indigo-650 hover:bg-indigo-600 text-white rounded-xl font-bold transition-all disabled:opacity-50"
                   >
-                    {isSubmitting ? "Yuborilmoqda..." : "Kalonkani Yoqish"}
+                    {isSubmitting ? (t('submitting') || "Yuborilmoqda...") : (t('turn_on_dispenser') || "Kalonkani Yoqish")}
                   </button>
                 </form>
               )}
@@ -919,14 +928,14 @@ export default function Cashier() {
             </button>
             
             <h3 className="text-xl font-black mb-4">
-              {navFilter === 'gas' && "Yangi Gaz Kalonkasi Qo'shish"}
-              {navFilter === 'petrol' && "Yangi Benzin Kalonkasi Qo'shish"}
-              {navFilter === 'electric' && "Yangi Elektr Stansiyasi Qo'shish"}
+              {navFilter === 'gas' && (t('add_gas_dispenser') || "Yangi Gaz Kalonkasi Qo'shish")}
+              {navFilter === 'petrol' && (t('add_petrol_dispenser') || "Yangi Benzin Kalonkasi Qo'shish")}
+              {navFilter === 'electric' && (t('add_electric_dispenser') || "Yangi Elektr Stansiyasi Qo'shish")}
             </h3>
 
             <form onSubmit={handleAddDispenser} className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold mb-2">Kalonka Raqami</label>
+                <label className="block text-sm font-semibold mb-2">{t('dispenser_number') || 'Kalonka Raqami'}</label>
                 <input
                   type="number"
                   min="1"
@@ -940,9 +949,9 @@ export default function Cashier() {
 
               <div>
                 <label className="block text-sm font-semibold mb-2">
-                  {navFilter === 'gas' && "Gaz Turi"}
-                  {navFilter === 'petrol' && "Yoqilg'i Markasi"}
-                  {navFilter === 'electric' && "Ulagich / Quvvat Turi"}
+                  {navFilter === 'gas' && (t('gas_type') || "Gaz Turi")}
+                  {navFilter === 'petrol' && (t('petrol_type') || "Yoqilg'i Markasi")}
+                  {navFilter === 'electric' && (t('electric_connector_type') || "Ulagich / Quvvat Turi")}
                 </label>
                 <select
                   value={newType}
@@ -975,7 +984,7 @@ export default function Cashier() {
                 </select>
               </div>
 
-              <button type="submit" className="w-full py-3 bg-indigo-650 hover:bg-indigo-600 text-white rounded-xl font-bold mt-2 transition-colors">Saqlash</button>
+              <button type="submit" className="w-full py-3 bg-indigo-650 hover:bg-indigo-600 text-white rounded-xl font-bold mt-2 transition-colors">{t('save') || 'Saqlash'}</button>
             </form>
           </div>
         </div>

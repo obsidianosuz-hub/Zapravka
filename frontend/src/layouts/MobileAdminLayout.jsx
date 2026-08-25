@@ -17,7 +17,7 @@ export default function MobileAdminLayout() {
     // Fetch active shift status just to show on header
     const checkShift = async () => {
       try {
-        const res = await axios.get('http://127.0.0.1:3000/api/shifts/active');
+        const res = await axios.get(`${axios.defaults.baseURL}/api/shifts/active`);
         setActiveShift(res.data);
       } catch (err) {
         setActiveShift(null);

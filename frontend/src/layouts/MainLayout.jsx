@@ -42,7 +42,7 @@ export default function MainLayout() {
 
   useEffect(() => {
     if (user?.role === 'ADMIN') {
-      axios.get('http://127.0.0.1:3000/api/branches')
+      axios.get(`${axios.defaults.baseURL}/api/branches`)
         .then(res => {
           setBranches(res.data.branches || []);
         })

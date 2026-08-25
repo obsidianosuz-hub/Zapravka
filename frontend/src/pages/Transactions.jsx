@@ -3,9 +3,12 @@ import { Wallet, Plus, Minus, ArrowUpRight, ArrowDownRight, FileText, Landmark, 
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
+import { useSettings } from '../context/SettingsContext';
+
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 export default function Transactions() {
+  const { t } = useSettings();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalType, setModalType] = useState('kirim'); // 'kirim' | 'chiqim'
   const [category, setCategory] = useState('Yoqilg\'i xaridi');
@@ -60,8 +63,8 @@ export default function Transactions() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Moliya Tranzaksiyalari</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1.5">Kirim va chiqimlar oqimini kiritish hamda yoqilg'i loglari nazorati</p>
+          <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">{t('finance_transactions_title')}</h1>
+          <p className="text-gray-500 dark:text-gray-400 mt-1.5">{t('finance_transactions_subtitle')}</p>
         </div>
         <div className="flex space-x-3">
           <button
@@ -69,14 +72,14 @@ export default function Transactions() {
             className="flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl font-semibold transition-all shadow-lg shadow-emerald-600/20 active:scale-[0.98]"
           >
             <Plus className="w-5 h-5" />
-            <span>Kirim qilish</span>
+            <span>{t('add_income')}</span>
           </button>
           <button
             onClick={() => handleOpenModal('chiqim')}
             className="flex items-center justify-center space-x-2 bg-rose-600 hover:bg-rose-700 text-white px-5 py-3 rounded-xl font-semibold transition-all shadow-lg shadow-rose-600/20 active:scale-[0.98]"
           >
             <Minus className="w-5 h-5" />
-            <span>Chiqim qilish</span>
+            <span>{t('add_expense')}</span>
           </button>
         </div>
       </div>
@@ -84,17 +87,17 @@ export default function Transactions() {
       {/* Local Transaction Logs Grid/List */}
       <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
         <div className="p-6 border-b border-gray-100 dark:border-gray-700/50">
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white">Oxirgi Kirim va Chiqim Operatsiyalari</h3>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t('recent_transactions')}</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-gray-100 dark:border-gray-700/50 bg-gray-50/50 dark:bg-gray-900/25 text-gray-400 text-xs font-semibold uppercase tracking-wider">
-                <th className="p-5">Turi</th>
-                <th className="p-5">Kategoriya</th>
-                <th className="p-5">Miqdori (Hajmi)</th>
-                <th className="p-5">Yo'nalishi</th>
-                <th className="p-5">Izoh / Eslatma</th>
+                <th className="p-5">{t('table.type')}</th>
+                <th className="p-5">{t('table.category')}</th>
+                <th className="p-5">{t('table.amount_volume')}</th>
+                <th className="p-5">{t('table.direction')}</th>
+                <th className="p-5">{t('table.notes')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-700/50 text-gray-700 dark:text-gray-300">
@@ -137,7 +140,7 @@ export default function Transactions() {
           <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-700 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-700/50">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                {modalType === 'kirim' ? 'Kirim tranzaksiyasi kiritish' : 'Chiqim tranzaksiyasi kiritish'}
+                {modalType === 'kirim' ? t('enter_income') : t('enter_expense')}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
@@ -150,7 +153,7 @@ export default function Transactions() {
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">Kategoriya</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">{t('category')}</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
@@ -174,7 +177,7 @@ export default function Transactions() {
 
               <div>
                 <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">
-                  {!isFuel ? 'Miqdori (UZS)' : 'Hajmi (Litr yoki m³)'}
+                  {!isFuel ? t('amount_uzs') : t('volume_liters')}
                 </label>
                 <input
                   type="number"
@@ -187,7 +190,7 @@ export default function Transactions() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">Izoh / Eslatma</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">{t('notes')}</label>
                 <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -203,7 +206,7 @@ export default function Transactions() {
                   onClick={() => setIsModalOpen(false)}
                   className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50 text-sm font-semibold transition-colors"
                 >
-                  Bekor qilish
+                  {t('cancel')}
                 </button>
                 <button
                   type="submit"
@@ -214,7 +217,7 @@ export default function Transactions() {
                       : "bg-rose-600 hover:bg-rose-700 shadow-rose-600/20"
                   )}
                 >
-                  Saqlash
+                  {t('save')}
                 </button>
               </div>
             </form>

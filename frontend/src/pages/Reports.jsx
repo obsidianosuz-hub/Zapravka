@@ -8,50 +8,66 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 import { useSettings } from '../context/SettingsContext';
+import { useSales } from '../context/SalesContext';
 
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 export default function Reports() {
   const { t } = useSettings();
-  const [transactions, setTransactions] = useState([]);
+  const { transactions: salesTransactions } = useSales();
   const [transactionType, setTransactionType] = useState('Hammasi'); // 'Hammasi' | 'Kirim' | 'Chiqim'
   const [selectedCategory, setSelectedCategory] = useState('Barcha');
   const [loading, setLoading] = useState(true);
 
-  // Financial summary numbers
-  const summary = {
-    totalInflow: 114500000,
-    totalOutflow: 38200000,
-    netProfit: 76300000
-  };
+  const allTransactions = React.useMemo(() => {
+    const mappedSales = (salesTransactions || []).map(tx => {
+      const d = new Date(tx.timestamp || Date.now());
+      const dStr = d.toLocaleDateString('sv-SE');
+      const tStr = d.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' });
+      
+      let pType = tx.paymentMethod;
+      if (pType === 'BANK_CARD') pType = 'Karta';
+      else if (pType === 'CASH') pType = 'Naqd pul';
+      else if (pType === 'CLICK') pType = 'Click';
+      else if (pType === 'MIXED') pType = 'Aralash';
+      
+      let fType = tx.fuelId || tx.category || 'Unknown';
+      if (fType === 'METHANE') fType = 'Metan';
+      else if (fType === 'PROPANE') fType = 'Propan';
+      else if (fType === 'ELECTRIC') fType = 'Elektr';
+      
+      let unit = ' L';
+      if (tx.category === 'METHANE') unit = ' m³';
+      else if (tx.category === 'ELECTRIC') unit = ' kW';
 
-  useEffect(() => {
-    const fetchTransactions = async () => {
-      setLoading(true);
-      try {
-        const mockLogs = [
-          { id: 1, dateTime: '2026-07-10 09:30', fuelType: 'Metan', volume: '35 m³', amount: 133000, paymentType: 'Karta', type: 'Kirim', category: 'Yoqilg\'i sotuvi' },
-          { id: 2, dateTime: '2026-07-10 09:12', fuelType: 'AI-92', volume: '40 L', amount: 420000, paymentType: 'Naqd pul', type: 'Kirim', category: 'Yoqilg\'i sotuvi' },
-          { id: 3, dateTime: '2026-07-10 08:45', fuelType: 'Propan', volume: '25 L', amount: 137500, paymentType: 'Aralash', type: 'Kirim', category: 'Yoqilg\'i sotuvi' },
-          { id: 4, dateTime: '2026-07-10 08:20', fuelType: 'Metan', volume: '45 m³', amount: 171000, paymentType: 'Karta', type: 'Kirim', category: 'Yoqilg\'i sotuvi' },
-          { id: 5, dateTime: '2026-07-09 17:15', fuelType: 'AI-80', volume: '20 L', amount: 170000, paymentType: 'Naqd pul', type: 'Kirim', category: 'Yoqilg\'i sotuvi' },
-          { id: 8, dateTime: '2026-07-09 16:50', fuelType: 'Elektr', volume: '40 kW', amount: 48000, paymentType: 'Karta', type: 'Kirim', category: 'Yoqilg\'i sotuvi' },
-          { id: 6, dateTime: '2026-07-09 16:30', fuelType: '---', volume: '---', amount: 4500000, paymentType: 'Naqd pul', type: 'Chiqim', category: 'Xodim oyligi' },
-          { id: 7, dateTime: '2026-07-09 12:00', fuelType: '---', volume: '---', amount: 35000000, paymentType: 'Karta', type: 'Chiqim', category: 'Yoqilg\'i xaridi' }
-        ];
-        setTransactions(mockLogs);
-      } catch (err) {
-        console.error("Error fetching logs", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchTransactions();
-  }, []);
+      return {
+        id: tx.id,
+        dateTime: `${dStr} ${tStr}`,
+        fuelType: fType,
+        volume: tx.volume + unit,
+        amount: tx.totalSum,
+        paymentType: pType,
+        type: 'Kirim',
+        category: 'Yoqilg\'i sotuvi'
+      };
+    });
+    
+    const mockLogs = [
+      { id: 6, dateTime: '2026-07-09 16:30', fuelType: '---', volume: '---', amount: 4500000, paymentType: 'Naqd pul', type: 'Chiqim', category: 'Xodim oyligi' },
+      { id: 7, dateTime: '2026-07-09 12:00', fuelType: '---', volume: '---', amount: 35000000, paymentType: 'Karta', type: 'Chiqim', category: 'Yoqilg\'i xaridi' }
+    ];
+    return [...mappedSales, ...mockLogs];
+  }, [salesTransactions]);
+
+  const summary = React.useMemo(() => {
+    const totalInflow = allTransactions.filter(t => t.type === 'Kirim').reduce((sum, t) => sum + t.amount, 0);
+    const totalOutflow = allTransactions.filter(t => t.type === 'Chiqim').reduce((sum, t) => sum + t.amount, 0);
+    return { totalInflow, totalOutflow, netProfit: totalInflow - totalOutflow };
+  }, [allTransactions]);
 
   const formatCurrency = (num) => new Intl.NumberFormat('uz-UZ').format(num || 0);
 
-  const filteredTransactions = transactions.filter(tx => {
+  const filteredTransactions = allTransactions.filter(tx => {
     const matchesType = transactionType === 'Hammasi' || tx.type === transactionType;
     const matchesCategory = selectedCategory === 'Barcha' || tx.category === selectedCategory;
     return matchesType && matchesCategory;
@@ -59,14 +75,14 @@ export default function Reports() {
 
   const handleDownloadReport = () => {
     // 1. Filter the data exactly like the table view
-    const filteredData = transactions.filter(item => {
+    const filteredData = allTransactions.filter(item => {
       const matchesType = transactionType === 'Hammasi' || item.type === transactionType;
       const matchesCategory = selectedCategory === 'Barcha' || selectedCategory === 'Barcha kategoriyalar' || item.category === selectedCategory;
       return matchesType && matchesCategory;
     });
 
     // 2. Convert filteredData to CSV format
-    const headers = ["Sana va Vaqt", "Yoqilg'i turi", "Hajmi", "Umumiy summa", "To'lov turi", "Kategoriya"];
+    const headers = [t('reports.col_date'), t('reports.col_fuel'), t('reports.col_volume'), t('reports.col_amount'), t('reports.col_payment'), t('reports.category')];
     const csvRows = [
       headers.join(","), // insert headers
       ...filteredData.map(row => [
@@ -100,15 +116,15 @@ export default function Reports() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Moliyaviy Hisobotlar</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1.5">Tushumlar, chiqimlar va sof foyda hisobotlari tahlili</p>
+          <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">{t('reports.title')}</h1>
+          <p className="text-gray-500 dark:text-gray-400 mt-1.5">{t('reports.subtitle')}</p>
         </div>
         <button 
           onClick={handleDownloadReport}
           className="flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-semibold transition-all shadow-lg shadow-blue-600/20 active:scale-[0.98] w-fit"
         >
           <Download className="w-5 h-5" />
-          <span>Hisobotni yuklash</span>
+          <span>{t('reports.download_report')}</span>
         </button>
       </div>
 
@@ -117,7 +133,7 @@ export default function Reports() {
         {/* Inflow Card */}
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex items-center justify-between">
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">Umumiy Kirim</p>
+            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">{t('reports.total_income')}</p>
             <h3 className="text-2xl font-black text-gray-900 dark:text-white">
               {formatCurrency(summary.totalInflow)} <span className="text-xs font-normal text-gray-500">UZS</span>
             </h3>
@@ -130,7 +146,7 @@ export default function Reports() {
         {/* Outflow Card */}
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex items-center justify-between">
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">Umumiy Chiqim</p>
+            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">{t('reports.total_expense')}</p>
             <h3 className="text-2xl font-black text-gray-900 dark:text-white">
               {formatCurrency(summary.totalOutflow)} <span className="text-xs font-normal text-gray-500">UZS</span>
             </h3>
@@ -143,7 +159,7 @@ export default function Reports() {
         {/* Net Profit Card */}
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex items-center justify-between">
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">Net Foyda</p>
+            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">{t('reports.net_profit')}</p>
             <h3 className="text-2xl font-black text-blue-600 dark:text-blue-400">
               {formatCurrency(summary.netProfit)} <span className="text-xs font-normal text-gray-500">UZS</span>
             </h3>
@@ -157,7 +173,7 @@ export default function Reports() {
       {/* Batafsil Hisobotlar va Tranzaksiyalar Section */}
       <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white">Batafsil Hisobotlar va Tranzaksiyalar</h3>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t('reports.detailed_reports')}</h3>
           
           {/* Segmented Switch for Transaction Type and Category Dropdown */}
           <div className="flex flex-wrap items-center gap-3">
@@ -174,7 +190,7 @@ export default function Reports() {
                       : "text-gray-550 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200"
                   )}
                 >
-                  {type}
+                  {type === 'Hammasi' ? t('reports.filter_all') : type === 'Kirim' ? t('reports.filter_income') : t('reports.filter_expense')}
                 </button>
               ))}
             </div>
@@ -185,12 +201,12 @@ export default function Reports() {
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="bg-gray-105 dark:bg-gray-900 text-gray-800 dark:text-slate-200 p-2.5 rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold"
             >
-              <option value="Barcha">Barcha kategoriyalar</option>
-              <option value="Yoqilg'i sotuvi">Yoqilg'i sotuvi</option>
-              <option value="Yoqilg'i xaridi">Yoqilg'i xaridi</option>
-              <option value="Inkassatsiya">Inkassatsiya</option>
-              <option value="Xodim oyligi">Xodim oyligi</option>
-              <option value="Boshqa">Boshqa</option>
+              <option value="Barcha">{t('reports.all_categories')}</option>
+              <option value="Yoqilg'i sotuvi">{t('reports.fuel_sales') || t('fuel_sales') || 'Yoqilg\'i sotuvi'}</option>
+              <option value="Yoqilg'i xaridi">{t('reports.fuel_purchase') || t('fuel_purchase') || 'Yoqilg\'i xaridi'}</option>
+              <option value="Inkassatsiya">{t('reports.collection') || t('collection') || 'Inkassatsiya'}</option>
+              <option value="Xodim oyligi">{t('reports.employee_salary') || t('employee_salary') || 'Xodim oyligi'}</option>
+              <option value="Boshqa">{t('reports.other') || t('other') || 'Boshqa'}</option>
             </select>
           </div>
         </div>
@@ -199,11 +215,11 @@ export default function Reports() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-400 text-sm font-semibold">
-                <th className="pb-4">Sana va Vaqt</th>
-                <th className="pb-4">Yoqilg'i turi</th>
-                <th className="pb-4">Hajmi</th>
-                <th className="pb-4 text-right">Umumiy summa</th>
-                <th className="pb-4 pl-8">To'lov turi</th>
+                <th className="pb-4">{t('reports.col_date')}</th>
+                <th className="pb-4">{t('reports.col_fuel')}</th>
+                <th className="pb-4">{t('reports.col_volume')}</th>
+                <th className="pb-4 text-right">{t('reports.col_amount')}</th>
+                <th className="pb-4 pl-8">{t('reports.col_payment')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
@@ -217,7 +233,7 @@ export default function Reports() {
                       tx.fuelType.includes('Propan') ? "bg-orange-50 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" :
                       "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
                     )}>
-                      {tx.fuelType}
+                      {tx.fuelType === 'Metan' ? t('methane') : tx.fuelType === 'Propan' ? t('propane') : tx.fuelType === 'Elektr' ? t('electric') : tx.fuelType}
                     </span>
                   </td>
                   <td className="py-4 text-sm font-semibold">{tx.volume}</td>
@@ -230,7 +246,7 @@ export default function Reports() {
                           ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                           : "bg-rose-500/10 text-rose-600 dark:text-rose-400"
                       )}>
-                        {tx.type}
+                        {tx.type === 'Kirim' ? t('reports.filter_income') : tx.type === 'Chiqim' ? t('reports.filter_expense') : tx.type}
                       </span>
                     </div>
                   </td>
@@ -239,7 +255,7 @@ export default function Reports() {
                       {tx.paymentType === 'Karta' && <CreditCard className="w-4 h-4 text-blue-500" />}
                       {tx.paymentType === 'Naqd pul' && <Banknote className="w-4 h-4 text-emerald-500" />}
                       {tx.paymentType === 'Aralash' && <HelpCircle className="w-4 h-4 text-purple-500" />}
-                      <span>{tx.paymentType}</span>
+                      <span>{tx.paymentType === 'Karta' ? t('bank_card') : tx.paymentType === 'Naqd pul' ? t('cash') : tx.paymentType === 'Aralash' ? t('mixed') : tx.paymentType}</span>
                     </span>
                   </td>
                 </tr>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useSales } from '../context/SalesContext';
 import { TrendingUp, Users, Activity, Droplets, LayoutDashboard, Flame, Fuel, Gauge, FlaskConical } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -24,24 +24,60 @@ export default function Dashboard() {
   const [gasTab, setGasTab] = useState('all'); // 'all' | 'methane' | 'propane'
   const [petrolTab, setPetrolTab] = useState('all'); // 'all' | 'ai_80' | 'ai_92' | 'ai_95' | 'ai_98' | 'ai_100'
 
+  const { getDashboardStats } = useSales();
+
   useEffect(() => {
-    const fetchStats = async (showLoading = false) => {
-      if (showLoading) setLoading(true);
+    const loadStats = () => {
+      setLoading(true);
+      
       try {
-        const res = await axios.get(`http://127.0.0.1:3000/api/dashboard/stats?period=${period}`);
-        setStats(res.data);
+        const rawStats = getDashboardStats();
+        
+        const mappedStats = {
+          totalRevenue: rawStats.totalRevenue,
+          fuelSplit: {
+            METHANE: { 
+              volume_m3: rawStats.fuelSplit.METHANE.volume, 
+              total_revenue: rawStats.fuelSplit.METHANE.revenue,
+              avg_kwh_per_m3: 0.85 
+            },
+            PROPANE: { 
+              volume_l: rawStats.fuelSplit.PROPANE.volume, 
+              total_revenue: rawStats.fuelSplit.PROPANE.revenue 
+            },
+            AI_80: { volume_l: rawStats.fuelSplit.AI_80.volume, total_revenue: rawStats.fuelSplit.AI_80.revenue },
+            AI_92: { volume_l: rawStats.fuelSplit.AI_92.volume, total_revenue: rawStats.fuelSplit.AI_92.revenue },
+            AI_95: { volume_l: rawStats.fuelSplit.AI_95.volume, total_revenue: rawStats.fuelSplit.AI_95.revenue },
+            AI_98: { volume_l: rawStats.fuelSplit.AI_98.volume, total_revenue: rawStats.fuelSplit.AI_98.revenue },
+            AI_100: { volume_l: rawStats.fuelSplit.AI_100.volume, total_revenue: rawStats.fuelSplit.AI_100.revenue },
+            ELECTRIC: { volume_kwh: rawStats.fuelSplit.ELECTRIC.volume, total_revenue: rawStats.fuelSplit.ELECTRIC.revenue }
+          },
+          gasPaymentSplit: {
+            BANK_CARD: { 
+              amount: rawStats.paymentBreakdown.card + rawStats.paymentBreakdown.click, 
+              percentage: rawStats.totalRevenue ? ((rawStats.paymentBreakdown.card + rawStats.paymentBreakdown.click) / rawStats.totalRevenue) * 100 : 0 
+            },
+            CASH: { 
+              amount: rawStats.paymentBreakdown.cash, 
+              percentage: rawStats.totalRevenue ? (rawStats.paymentBreakdown.cash / rawStats.totalRevenue) * 100 : 0 
+            },
+            MIXED: { 
+              amount: rawStats.paymentBreakdown.mixed, 
+              percentage: rawStats.totalRevenue ? (rawStats.paymentBreakdown.mixed / rawStats.totalRevenue) * 100 : 0 
+            }
+          }
+        };
+
+        setStats(mappedStats);
       } catch (err) {
-        console.error("Failed to fetch stats", err);
+        console.error("Failed to map stats", err);
       } finally {
-        if (showLoading) setLoading(false);
+        setLoading(false);
       }
     };
     
-    // Initial fetch with loading spinner
-    fetchStats(true);
-
-    // Auto-refresh every 5 seconds
-    const interval = setInterval(() => fetchStats(false), 5000);
+    loadStats();
+    const interval = setInterval(loadStats, 5000);
     return () => clearInterval(interval);
   }, [period]);
 
@@ -120,7 +156,7 @@ export default function Dashboard() {
           )}
         >
           <Activity className="w-4 h-4" />
-          <span>Elektr</span>
+          <span>{t('electric')}</span>
         </button>
       </div>
 
@@ -155,7 +191,7 @@ export default function Dashboard() {
             </div>
           ) : !stats ? (
             <div className="h-64 flex items-center justify-center text-red-500">
-              Ma'lumot topilmadi! Backend ishlayotganiga ishonch hosil qiling.
+              {t('error_no_data')}
             </div>
           ) : (
             <>
@@ -347,7 +383,7 @@ export default function Dashboard() {
             </div>
           ) : !stats ? (
             <div className="h-64 flex items-center justify-center text-red-500">
-              Ma'lumot topilmadi! Backend ishlayotganiga ishonch hosil qiling.
+              {t('error_no_data')}
             </div>
           ) : (
             <>
@@ -357,7 +393,7 @@ export default function Dashboard() {
                 <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Umumiy Tushum</p>
+                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{t('total_revenue')}</p>
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
                         {formatCurrency(stats.totalRevenue)} <span className="text-base font-normal">UZS</span>
                       </h3>
@@ -494,7 +530,7 @@ export default function Dashboard() {
             </div>
           ) : !stats ? (
             <div className="h-64 flex items-center justify-center text-red-500">
-              Ma'lumot topilmadi! Backend ishlayotganiga ishonch hosil qiling.
+              {t('error_no_data')}
             </div>
           ) : (
             <>
@@ -504,7 +540,7 @@ export default function Dashboard() {
                 <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-green-105 dark:border-green-900/50">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Bugungi Elektr Savdosi (Hajmi)</p>
+                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{t('electric_sales_today')}</p>
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
                         {formatCurrency(stats.fuelSplit?.ELECTRIC?.volume_l || 0)} <span className="text-base font-normal">kW</span>
                       </h3>
@@ -523,11 +559,11 @@ export default function Dashboard() {
                 <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Elektr Jami Tushum</p>
+                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{t('electric_total_revenue')}</p>
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
                         {formatCurrency(stats.fuelSplit?.ELECTRIC?.total_revenue || 0)} <span className="text-base font-normal">UZS</span>
                       </h3>
-                      <p className="text-xs text-gray-450 mt-1">Tarif: {formatCurrency(fuelPrices?.ELECTRIC || 1200)} UZS / 1 kW</p>
+                      <p className="text-xs text-gray-450 mt-1">{t('electric_tariff')} {formatCurrency(fuelPrices?.ELECTRIC || 1200)} UZS / 1 kW</p>
                     </div>
                     <div className="p-3 bg-blue-50 dark:bg-blue-900/30 rounded-xl text-blue-600 dark:text-blue-400">
                       <TrendingUp className="w-6 h-6" />
@@ -539,11 +575,11 @@ export default function Dashboard() {
               {/* Payment Split for Electric */}
               <div className="grid grid-cols-1 gap-6 mt-6">
                 <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6">To'lovlar Ulushi (Elektr)</h3>
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6">{t('payment_share_electric')}</h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
                       <div className="flex justify-between mb-2">
-                         <span className="font-medium text-gray-700 dark:text-gray-300">Bank kartasi</span>
+                         <span className="font-medium text-gray-700 dark:text-gray-300">{t('bank_card')}</span>
                          <span className="font-bold text-gray-900 dark:text-white">{(stats.electricPaymentSplit?.BANK_CARD?.percentage || 0).toFixed(1)}%</span>
                       </div>
                       <div className="w-full h-4 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
@@ -553,7 +589,7 @@ export default function Dashboard() {
                     </div>
                     <div>
                       <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 dark:text-gray-300">Naqd pul</span>
+                        <span className="font-medium text-gray-700 dark:text-gray-300">{t('cash')}</span>
                         <span className="font-bold text-gray-900 dark:text-white">{(stats.electricPaymentSplit?.CASH?.percentage || 0).toFixed(1)}%</span>
                       </div>
                       <div className="w-full h-4 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
@@ -563,7 +599,7 @@ export default function Dashboard() {
                     </div>
                     <div>
                       <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 dark:text-gray-300">Aralash to'lov</span>
+                        <span className="font-medium text-gray-700 dark:text-gray-300">{t('mixed')}</span>
                         <span className="font-bold text-gray-900 dark:text-white">{(stats.electricPaymentSplit?.MIXED?.percentage || 0).toFixed(1)}%</span>
                       </div>
                       <div className="w-full h-4 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">

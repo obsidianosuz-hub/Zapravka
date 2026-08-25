@@ -98,8 +98,19 @@ export const SettingsProvider = ({ children }) => {
     setPermissions(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
+  const getNestedTranslation = (lang, key) => {
+    if (translations[lang] && translations[lang][key] !== undefined) {
+      return translations[lang][key];
+    }
+    return key.split('.').reduce((obj, k) => (obj || {})[k], translations[lang]);
+  };
+
   const t = (key) => {
-    return translations[language]?.[key] || translations['UZ'][key] || key;
+    const val = getNestedTranslation(language, key);
+    if (val !== undefined) return val;
+    const fallbackVal = getNestedTranslation('UZ', key);
+    if (fallbackVal !== undefined) return fallbackVal;
+    return key;
   };
 
   const [selectedBranchId, setSelectedBranchId] = useState(localStorage.getItem('selectedBranchId') || 'ALL');

@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { prisma } from '../config/db';
+import { io } from '../index';
 
 export class ShiftController {
   static async getActiveShift(req: Request, res: Response): Promise<void> {
@@ -56,6 +57,8 @@ export class ShiftController {
         }
       });
 
+      io.emit('dataUpdate', { type: 'SHIFT_OPENED', shift });
+
       res.status(201).json({ shift });
     } catch (error) {
       console.error('Error in openShift:', error);
@@ -96,6 +99,8 @@ export class ShiftController {
           endTime: new Date()
         }
       });
+
+      io.emit('dataUpdate', { type: 'SHIFT_CLOSED', shift: updated });
 
       res.status(200).json({ shift: updated });
     } catch (error) {

@@ -7,11 +7,13 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 export default function ActivityLogs() {
   const { user: currentUser } = useAuth();
+  const { t } = useSettings();
   
   const [logs, setLogs] = useState(() => {
     const saved = localStorage.getItem('activityLogs');
@@ -73,7 +75,7 @@ export default function ActivityLogs() {
 
     try {
       // Send PUT API request to backend log management system
-      await axios.put(`http://127.0.0.1:3000/api/logs/${editingId}`, updatedLog);
+      await axios.put(`${axios.defaults.baseURL}/api/logs/${editingId}`, updatedLog);
     } catch (err) {
       console.warn("Backend API /api/logs not active, updating local state directly.");
     } finally {
@@ -86,10 +88,10 @@ export default function ActivityLogs() {
   };
 
   const handleDeleteClick = async (id) => {
-    if (window.confirm("Ushbu harakat logini tizim xronologiyasidan butunlay o'chirmoqchimisiz?")) {
+    if (window.confirm(t('confirm_delete_log'))) {
       try {
         // Send DELETE API request to backend log management system
-        await axios.delete(`http://127.0.0.1:3000/api/logs/${id}`);
+        await axios.delete(`${axios.defaults.baseURL}/api/logs/${id}`);
       } catch (err) {
         console.warn("Backend API /api/logs not active, updating local state directly.");
       } finally {
@@ -105,8 +107,8 @@ export default function ActivityLogs() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Tizim Harakatlari</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1.5">Audit loglari va tizim bo'ylab foydalanuvchilar harakatlar xronologiyasi</p>
+          <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">{t('system_activity')}</h1>
+          <p className="text-gray-500 dark:text-gray-400 mt-1.5">{t('system_activity_subtitle')}</p>
         </div>
       </div>
 
@@ -116,7 +118,7 @@ export default function ActivityLogs() {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
           <input
             type="text"
-            placeholder="Qidiruv (Foydalanuvchi yoki harakat bo'yicha)..."
+            placeholder={t('search_user_action')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold transition-all"
@@ -127,16 +129,16 @@ export default function ActivityLogs() {
       {/* Timelines and Logs Table */}
       <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
         <div className="p-6 border-b border-gray-100 dark:border-gray-700/50">
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white">Audit xronologiyasi (System Activity Log)</h3>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t('audit_timeline')}</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-gray-100 dark:border-gray-700/50 bg-gray-50/50 dark:bg-gray-900/25 text-gray-400 text-xs font-semibold uppercase tracking-wider">
-                <th className="p-5 w-1/4">Kim qildi? (Foydalanuvchi)</th>
-                <th className="p-5 w-5/12">Nima qildi? (Harakat tavsifi)</th>
-                <th className="p-5 w-1/4">Qachon qildi? (Sana va vaqt)</th>
-                {currentUser?.role === 'ADMIN' && <th className="p-5 w-1/12 text-right">AMALLAR</th>}
+                <th className="p-5 w-1/4">{t('who_did_it')}</th>
+                <th className="p-5 w-5/12">{t('what_did_they_do')}</th>
+                <th className="p-5 w-1/4">{t('when_did_they_do_it')}</th>
+                {currentUser?.role === 'ADMIN' && <th className="p-5 w-1/12 text-right">{t('actions')}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-700/50 text-gray-700 dark:text-gray-300">
@@ -169,14 +171,14 @@ export default function ActivityLogs() {
                       <button
                         onClick={() => handleEditClick(log)}
                         className="p-2 text-gray-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors"
-                        title="Tahrirlash"
+                        title={t('edit')}
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteClick(log.id)}
                         className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors"
-                        title="O'chirish"
+                        title={t('delete')}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -195,7 +197,7 @@ export default function ActivityLogs() {
           <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-700 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-700/50">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                Harakat logini tahrirlash
+                {t('edit_activity_log')}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
@@ -207,7 +209,7 @@ export default function ActivityLogs() {
 
             <form onSubmit={handleSaveEdit} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">Kim qildi? (Foydalanuvchi)</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">{t('who_did_it')}</label>
                 <input
                   type="text"
                   required
@@ -219,7 +221,7 @@ export default function ActivityLogs() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">Nima qildi? (Harakat tavsifi)</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">{t('what_did_they_do')}</label>
                 <textarea
                   required
                   value={editAction}
@@ -231,7 +233,7 @@ export default function ActivityLogs() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">Qachon qildi? (Sana va Vaqt)</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">{t('when_did_they_do_it')}</label>
                 <input
                   type="datetime-local"
                   required
@@ -247,14 +249,14 @@ export default function ActivityLogs() {
                   onClick={() => setIsModalOpen(false)}
                   className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50 text-sm font-semibold transition-colors"
                 >
-                  Bekor qilish
+                  {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
                   className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all shadow-md shadow-blue-600/20"
                 >
-                  {submitting ? 'Saqlanmoqda...' : 'Saqlash'}
+                  {submitting ? t('saving') : t('save')}
                 </button>
               </div>
             </form>

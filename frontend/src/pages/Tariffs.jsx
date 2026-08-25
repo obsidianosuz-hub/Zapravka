@@ -12,6 +12,42 @@ export default function Tariffs() {
   const [editPrice, setEditPrice] = useState('');
   const [activeTab, setActiveTab] = useState('all');
 
+  const [stockModalOpen, setStockModalOpen] = useState(false);
+  const [selectedStockFuel, setSelectedStockFuel] = useState(null);
+  const [stockTab, setStockTab] = useState('add');
+  const [addVolume, setAddVolume] = useState('');
+  const [editRemaining, setEditRemaining] = useState('');
+  const [editMaxCapacity, setEditMaxCapacity] = useState('');
+
+  const handleEditStockClick = (fuel) => {
+    setSelectedStockFuel(fuel);
+    setStockTab('add');
+    setAddVolume('');
+    setEditRemaining(fuel.remaining.toString());
+    setEditMaxCapacity(fuel.maxCapacity.toString());
+    setStockModalOpen(true);
+  };
+
+  const handleSaveStock = (e) => {
+    e.preventDefault();
+    setFuels(prev => prev.map(f => {
+      if (f.id === selectedStockFuel.id) {
+        if (stockTab === 'add') {
+          const added = parseFloat(addVolume) || 0;
+          return { ...f, remaining: f.remaining + added };
+        } else {
+          return { 
+            ...f, 
+            remaining: parseFloat(editRemaining) || 0,
+            maxCapacity: parseFloat(editMaxCapacity) || f.maxCapacity
+          };
+        }
+      }
+      return f;
+    }));
+    setStockModalOpen(false);
+  };
+
   const formatCurrency = (num) => new Intl.NumberFormat('uz-UZ').format(num || 0);
 
   const handleEditClick = (fuel) => {
@@ -62,9 +98,9 @@ export default function Tariffs() {
             <Fuel className="w-8 h-8 text-indigo-500" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Yoqilg'i va Tariflar</h1>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t('tariffs.title')}</h1>
             <p className="text-gray-500 dark:text-gray-400 mt-1">
-              Barcha yoqilg'i turlari bo'yicha narxlar va joriy zaxira hajmlarini boshqarish
+              {t('tariffs.subtitle')}
             </p>
           </div>
         </div>
@@ -81,7 +117,7 @@ export default function Tariffs() {
               : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
           )}
         >
-          Barchasi
+          {t('tariffs.all')}
         </button>
         <button
           onClick={() => setActiveTab('GAZ')}
@@ -93,7 +129,7 @@ export default function Tariffs() {
           )}
         >
           <Droplets className="w-4 h-4" />
-          Gaz
+          {t('tariffs.gas')}
         </button>
         <button
           onClick={() => setActiveTab('BENZIN')}
@@ -105,7 +141,7 @@ export default function Tariffs() {
           )}
         >
           <Fuel className="w-4 h-4" />
-          Benzin
+          {t('tariffs.petrol')}
         </button>
         <button
           onClick={() => setActiveTab('ELEKTR')}
@@ -117,7 +153,7 @@ export default function Tariffs() {
           )}
         >
           <Zap className="w-4 h-4" />
-          Elektr
+          {t('tariffs.electric')}
         </button>
       </div>
 
@@ -146,7 +182,7 @@ export default function Tariffs() {
                   {/* Price Section */}
                   <div className="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-100 dark:border-gray-700">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Joriy Narx:</span>
+                      <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{t('tariffs.current_price')}</span>
                       {editingId === fuel.id ? (
                         <div className="flex items-center space-x-2">
                           <input
@@ -181,22 +217,30 @@ export default function Tariffs() {
 
                   {/* Storage / Remaining Section */}
                   <div>
-                    <div className="flex justify-between text-sm mb-1">
-                      <span className="text-gray-500 dark:text-gray-400 flex items-center gap-1"><Battery className="w-4 h-4"/> Zaxira:</span>
-                      <span className="font-bold text-gray-900 dark:text-white">
-                        {formatCurrency(fuel.remaining)} <span className="font-normal text-gray-500">/ {formatCurrency(fuel.maxCapacity)} {fuel.unit}</span>
-                      </span>
+                    <div className="flex justify-between text-sm mb-1 items-center">
+                      <span className="text-gray-500 dark:text-gray-400 flex items-center gap-1"><Battery className="w-4 h-4"/> {t('tariffs.stock')}</span>
+                      <div className="flex items-center space-x-2">
+                        <span className="font-bold text-gray-900 dark:text-white">
+                          {formatCurrency(fuel.remaining)} <span className="font-normal text-gray-500">/ {formatCurrency(fuel.maxCapacity)} {fuel.unit}</span>
+                        </span>
+                        <button
+                          onClick={() => handleEditStockClick(fuel)}
+                          className="p-1 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-md transition-colors"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                     <div className="w-full h-2.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                       <div
                         className={cn(
                           "h-full rounded-full transition-all duration-500",
-                          percentage < 15 ? "bg-red-500" : percentage < 40 ? "bg-yellow-500" : "bg-green-500"
+                          percentage > 50 ? "bg-green-500" : percentage >= 20 ? "bg-yellow-500" : "bg-red-500"
                         )}
                         style={{ width: `${percentage}%` }}
                       ></div>
                     </div>
-                    <p className="text-right text-xs text-gray-400 mt-1">{percentage.toFixed(1)}% qolgan</p>
+                    <p className="text-right text-xs text-gray-400 mt-1">{percentage.toFixed(1)}% {t('tariffs.remaining')}</p>
                   </div>
                 </div>
               </div>
@@ -204,6 +248,93 @@ export default function Tariffs() {
           );
         })}
       </div>
+      {/* Zaxira tahrirlash Modal */}
+      {stockModalOpen && selectedStockFuel && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-gray-800 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-gray-100 dark:border-gray-700">
+            <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-700">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                {selectedStockFuel.name} Zaxirasini Tahrirlash
+              </h3>
+              <button
+                onClick={() => setStockModalOpen(false)}
+                className="p-2 text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6">
+              <div className="flex bg-gray-100 dark:bg-gray-900 p-1 rounded-xl mb-6">
+                <button
+                  onClick={() => setStockTab('add')}
+                  className={cn(
+                    "flex-1 py-2 text-sm font-semibold rounded-lg transition-all",
+                    stockTab === 'add' ? "bg-white dark:bg-gray-800 text-blue-600 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                  )}
+                >
+                  Yangi Kirim
+                </button>
+                <button
+                  onClick={() => setStockTab('edit')}
+                  className={cn(
+                    "flex-1 py-2 text-sm font-semibold rounded-lg transition-all",
+                    stockTab === 'edit' ? "bg-white dark:bg-gray-800 text-blue-600 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                  )}
+                >
+                  Joriy Zaxirani Tahrirlash
+                </button>
+              </div>
+              
+              <form onSubmit={handleSaveStock} className="space-y-4">
+                {stockTab === 'add' ? (
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Yangi kelgan hajm ({selectedStockFuel.unit})</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      required
+                      value={addVolume}
+                      onChange={(e) => setAddVolume(e.target.value)}
+                      placeholder="+0.00"
+                      className="w-full p-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white"
+                    />
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Joriy Zaxira ({selectedStockFuel.unit})</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        required
+                        value={editRemaining}
+                        onChange={(e) => setEditRemaining(e.target.value)}
+                        className="w-full p-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Maksimal Sig'im ({selectedStockFuel.unit})</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        required
+                        value={editMaxCapacity}
+                        onChange={(e) => setEditMaxCapacity(e.target.value)}
+                        className="w-full p-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white"
+                      />
+                    </div>
+                  </div>
+                )}
+                <div className="pt-4">
+                  <button type="submit" className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-all">
+                    Saqlash
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

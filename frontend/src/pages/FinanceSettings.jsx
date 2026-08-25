@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSettings } from '../context/SettingsContext';
 import { 
   Settings, Sliders, Key, Eye, EyeOff, Copy, Check, Info, ShieldAlert, CreditCard 
 } from 'lucide-react';
@@ -8,6 +9,7 @@ import { twMerge } from 'tailwind-merge';
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 export default function FinanceSettings() {
+  const { t } = useSettings();
   // Toast State
   const [toast, setToast] = useState('');
 
@@ -39,13 +41,13 @@ export default function FinanceSettings() {
     localStorage.setItem('click_merchant_id', merchantId);
     localStorage.setItem('click_secret_key', secretKey);
     localStorage.setItem('click_api_token', apiToken);
-    triggerToast("Click API sozlamalari muvaffaqiyatli saqlandi!");
+    triggerToast(t('finance_settings.toast_save'));
   };
 
   const handleCopyUrl = () => {
     navigator.clipboard.writeText(callbackUrl);
     setCopied(true);
-    triggerToast("Callback URL nusxalandi!");
+    triggerToast(t('finance_settings.toast_copy'));
     setTimeout(() => {
       setCopied(false);
     }, 2000);
@@ -65,14 +67,14 @@ export default function FinanceSettings() {
       <div className="border-b border-gray-200 dark:border-gray-800 pb-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Moliya Sozlamalari</h1>
+            <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">{t('finance_settings.title')}</h1>
             <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
-              Sozlamalar
+              {t('finance_settings.badge')}
             </span>
           </div>
         </div>
         <p className="text-gray-650 dark:text-gray-350 mt-2 max-w-3xl text-sm leading-relaxed">
-          Tizim to'lov tizimlari va Click Gateway integratsiyalarini boshqarish. API hisob ma'lumotlarini bu yerdan kiritishingiz mumkin.
+          {t('finance_settings.desc')}
         </p>
       </div>
 
@@ -85,8 +87,8 @@ export default function FinanceSettings() {
               <CreditCard className="w-8 h-8" />
             </div>
             <div>
-              <h3 className="text-lg font-bold">Click Merchant Integratsiyasi</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Click to'lov shlyuzining hisob ma'lumotlarini sozlash</p>
+              <h3 className="text-lg font-bold">{t('finance_settings.click_title')}</h3>
+              <p className="text-xs text-slate-400 mt-0.5">{t('finance_settings.click_desc')}</p>
             </div>
           </div>
           <span className="bg-blue-600 text-white font-black text-xs px-3.5 py-1.5 rounded-xl tracking-widest uppercase">
@@ -99,7 +101,7 @@ export default function FinanceSettings() {
             {/* Service ID */}
             <div>
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 pl-1">
-                Click Service ID
+                {t('finance_settings.service_id')}
               </label>
               <input
                 type="text"
@@ -107,14 +109,14 @@ export default function FinanceSettings() {
                 value={serviceId}
                 onChange={(e) => setServiceId(e.target.value)}
                 className="w-full p-3 bg-slate-900/50 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold tracking-wider font-mono"
-                placeholder="Masalan: 32912"
+                placeholder={t('finance_settings.eg') + "32912"}
               />
             </div>
 
             {/* Merchant ID */}
             <div>
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 pl-1">
-                Click Merchant ID
+                {t('finance_settings.merchant_id')}
               </label>
               <input
                 type="text"
@@ -122,7 +124,7 @@ export default function FinanceSettings() {
                 value={merchantId}
                 onChange={(e) => setMerchantId(e.target.value)}
                 className="w-full p-3 bg-slate-900/50 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold tracking-wider font-mono"
-                placeholder="Masalan: 25983"
+                placeholder={t('finance_settings.eg') + "25983"}
               />
             </div>
           </div>
@@ -131,7 +133,7 @@ export default function FinanceSettings() {
             {/* Secret Key */}
             <div>
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 pl-1">
-                Click Secret Key
+                {t('finance_settings.secret_key')}
               </label>
               <div className="relative">
                 <input
@@ -140,7 +142,7 @@ export default function FinanceSettings() {
                   value={secretKey}
                   onChange={(e) => setSecretKey(e.target.value)}
                   className="w-full p-3 pr-10 bg-slate-900/50 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold tracking-wider font-mono"
-                  placeholder="Secret Key"
+                  placeholder={t('finance_settings.secret_ph')}
                 />
                 <button
                   type="button"
@@ -155,7 +157,7 @@ export default function FinanceSettings() {
             {/* Merchant API Token */}
             <div>
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 pl-1">
-                Merchant API Token
+                {t('finance_settings.api_token')}
               </label>
               <div className="relative">
                 <input
@@ -164,7 +166,7 @@ export default function FinanceSettings() {
                   value={apiToken}
                   onChange={(e) => setApiToken(e.target.value)}
                   className="w-full p-3 pr-10 bg-slate-900/50 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold tracking-wider font-mono"
-                  placeholder="API Token"
+                  placeholder={t('finance_settings.token_ph')}
                 />
                 <button
                   type="button"
@@ -180,7 +182,7 @@ export default function FinanceSettings() {
           {/* Webhook URL Input */}
           <div className="pt-4 border-t border-slate-800">
             <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 pl-1">
-              Click Merchant Kabinetiga kiritiladigan tayyor URL (Callback URL):
+              {t('finance_settings.callback')}
             </label>
             <div className="flex items-center space-x-2">
               <input
@@ -193,14 +195,14 @@ export default function FinanceSettings() {
                 type="button"
                 onClick={handleCopyUrl}
                 className="p-3 bg-slate-900 border border-slate-800 hover:bg-slate-800 active:scale-95 text-slate-300 hover:text-white rounded-xl transition-all flex items-center justify-center space-x-2"
-                title="URL nusxalash"
+                title={t('finance_settings.copy_url')}
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
             <p className="text-[11px] text-slate-400 mt-2 flex items-center space-x-1.5 pl-1">
               <Info className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-              <span>Click tizimi tranzaksiyalar bo'yicha server bilan bog'lanishi uchun ushbu URL ishlatiladi.</span>
+              <span>{t('finance_settings.info')}</span>
             </p>
           </div>
 
@@ -211,7 +213,7 @@ export default function FinanceSettings() {
               className="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white px-6 py-3 rounded-xl font-bold transition-all shadow-md shadow-blue-600/10 flex items-center space-x-2 text-sm"
             >
               <Settings className="w-4 h-4" />
-              <span>SAQLASH</span>
+              <span>{t('finance_settings.save')}</span>
             </button>
           </div>
         </form>
