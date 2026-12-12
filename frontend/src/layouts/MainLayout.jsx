@@ -66,12 +66,12 @@ export default function MainLayout() {
   };
 
   return (
-    <div className="flex h-screen w-full bg-gray-50 dark:bg-[#090D16] transition-colors duration-200">
+    <div className="flex h-screen w-full bg-white dark:bg-[#090D16] transition-colors duration-200">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Header Bar */}
         {user?.role === 'ADMIN' && (
-          <header className="bg-white dark:bg-[#0B1120] border-b border-gray-200 dark:border-[#1E293B] px-8 py-4 flex items-center justify-between transition-colors duration-200 relative z-35">
+          <header className="bg-white dark:bg-[#0B1120] border-b border-[#E2E8F0] dark:border-[#1E293B] px-8 py-4 flex items-center justify-between transition-colors duration-200 relative z-35">
             <div>
               {/* Left blank or custom logo */}
             </div>
@@ -81,15 +81,15 @@ export default function MainLayout() {
               <div className="relative">
                 <button
                   onClick={() => setIsNotifOpen(!isNotifOpen)}
-                  className="p-2.5 bg-gray-50 dark:bg-[#111827] border border-gray-200 dark:border-[#1E293B] hover:border-gray-300 dark:hover:border-emerald-500/40 rounded-xl relative hover:scale-105 active:scale-95 transition-all"
+                  className="p-2.5 bg-[#F1F5F9] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#10B981]/50 dark:hover:border-emerald-500/40 rounded-xl relative hover:scale-105 active:scale-95 transition-all"
                 >
                   {unreadCount > 0 ? (
-                    <BellRing className="w-5 h-5 text-emerald-500 animate-bounce" />
+                    <BellRing className="w-5 h-5 text-[#10B981] animate-bounce" />
                   ) : (
-                    <Bell className="w-5 h-5 text-gray-500 dark:text-[#94A3B8]" />
+                    <Bell className="w-5 h-5 text-[#475569] dark:text-[#94A3B8]" />
                   )}
                   {unreadCount > 0 && (
-                    <span className="bg-emerald-500 text-white rounded-full text-[10px] w-4 h-4 flex items-center justify-center absolute -top-1 -right-1 font-bold border border-[#090D16]">
+                    <span className="bg-[#10B981] text-white rounded-full text-[10px] w-4 h-4 flex items-center justify-center absolute -top-1 -right-1 font-bold border border-white dark:border-[#090D16]">
                       {unreadCount}
                     </span>
                   )}

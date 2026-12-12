@@ -42,12 +42,12 @@ export default function Sidebar() {
   const isCashierActive = location.pathname === '/cashier';
 
   return (
-    <div className="h-full w-64 bg-gray-50 dark:bg-[#0B1120] border-r border-gray-200 dark:border-[#1E293B] flex flex-col transition-colors duration-200">
+    <div className="h-full w-64 bg-white dark:bg-[#0B1120] border-r border-[#E2E8F0] dark:border-[#1E293B] flex flex-col transition-colors duration-200">
       <div className="p-6 flex-1 overflow-y-auto">
         {/* Logo */}
         <div className="flex items-center space-x-3 mb-8">
-          <Droplets className="w-8 h-8 text-blue-600 dark:text-emerald-500" />
-          <span className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">EcoGas</span>
+          <Droplets className="w-8 h-8 text-[#10B981] dark:text-emerald-500" />
+          <span className="text-2xl font-bold text-[#059669] dark:text-[#F8FAFC]">EcoGas</span>
         </div>
 
         <nav className="space-y-1">
@@ -59,11 +59,11 @@ export default function Sidebar() {
             className={cn(
               "w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200",
               isDashboardActive
-                ? "bg-white dark:bg-emerald-600 text-gray-900 dark:text-white shadow-sm dark:shadow-lg dark:shadow-emerald-950/50"
-                : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                ? "bg-[#10B981] dark:bg-emerald-600 text-white shadow-sm shadow-emerald-500/20 dark:shadow-lg dark:shadow-emerald-950/50"
+                : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
             )}
           >
-            <LayoutDashboard className={cn("w-5 h-5", isDashboardActive ? "text-indigo-500 dark:text-white" : "text-indigo-500 dark:text-emerald-400")} />
+            <LayoutDashboard className={cn("w-5 h-5", isDashboardActive ? "text-white" : "text-[#10B981] dark:text-emerald-400")} />
             <span className="font-medium">{t('dashboard')}</span>
           </button>
           )}
@@ -76,12 +76,12 @@ export default function Sidebar() {
               className={cn(
                 "w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200",
                 location.pathname.startsWith('/finance')
-                  ? "bg-white dark:bg-emerald-600 text-gray-900 dark:text-white shadow-sm dark:shadow-lg dark:shadow-emerald-950/50"
-                  : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                  ? "bg-[#10B981] dark:bg-emerald-600 text-white shadow-sm shadow-emerald-500/20 dark:shadow-lg dark:shadow-emerald-950/50"
+                  : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
               )}
             >
               <div className="flex items-center space-x-3">
-                <PieChart className={cn("w-5 h-5", location.pathname.startsWith('/finance') ? "text-emerald-500 dark:text-white" : "text-emerald-500 dark:text-emerald-400")} />
+                <PieChart className={cn("w-5 h-5", location.pathname.startsWith('/finance') ? "text-white" : "text-[#10B981] dark:text-emerald-400")} />
                 <span className="font-medium">{t('finance')}</span>
               </div>
               <ChevronDown className={cn(
@@ -94,14 +94,14 @@ export default function Sidebar() {
               "overflow-hidden transition-all duration-300 ease-in-out",
               isFinanceOpen ? "max-h-80 opacity-100 mt-1" : "max-h-0 opacity-0"
             )}>
-              <div className="ml-4 pl-4 border-l-2 border-emerald-200 dark:border-emerald-500/30 space-y-1">
+              <div className="ml-4 pl-4 border-l-2 border-[#E2E8F0] dark:border-emerald-500/30 space-y-1">
                 <button
                   onClick={() => navigate('/finance/transactions')}
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/finance/transactions'
-                      ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('sidebar_transactions')}</span>
@@ -111,8 +111,8 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/finance/reports'
-                      ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('sidebar_reports')}</span>
@@ -122,8 +122,8 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/finance/cash-register'
-                      ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('bosh_kassa') || 'Bosh Kassa'}</span>
@@ -133,8 +133,8 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/finance/actions'
-                      ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('sidebar_activity_logs')}</span>
@@ -144,8 +144,8 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/finance/settings'
-                      ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('sidebar_finance_settings')}</span>
@@ -155,11 +155,11 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/finance/tariffs'
-                      ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
-                  <Fuel className="w-4 h-4 text-emerald-500" />
+                  <Fuel className="w-4 h-4 text-[#10B981]" />
                   <span>{t('sidebar_fuel_rates')}</span>
                 </button>
               </div>
@@ -175,12 +175,12 @@ export default function Sidebar() {
               className={cn(
                 "w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200",
                 location.pathname.startsWith('/yuridik')
-                  ? "bg-white dark:bg-emerald-600 text-gray-900 dark:text-white shadow-sm dark:shadow-lg dark:shadow-emerald-950/50"
-                  : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                  ? "bg-[#10B981] dark:bg-emerald-600 text-white shadow-sm shadow-emerald-500/20 dark:shadow-lg dark:shadow-emerald-950/50"
+                  : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
               )}
             >
               <div className="flex items-center space-x-3">
-                <Scale className={cn("w-5 h-5", location.pathname.startsWith('/yuridik') ? "text-indigo-500 dark:text-white" : "text-indigo-500 dark:text-emerald-400")} />
+                <Scale className={cn("w-5 h-5", location.pathname.startsWith('/yuridik') ? "text-white" : "text-[#10B981] dark:text-emerald-400")} />
                 <span className="font-medium">{t('sidebar_legal')}</span>
               </div>
               <ChevronDown className={cn(
@@ -193,14 +193,14 @@ export default function Sidebar() {
               "overflow-hidden transition-all duration-300 ease-in-out",
               isLegalOpen ? "max-h-80 opacity-100 mt-1" : "max-h-0 opacity-0"
             )}>
-              <div className="ml-4 pl-4 border-l-2 border-indigo-200 dark:border-emerald-500/30 space-y-1">
+              <div className="ml-4 pl-4 border-l-2 border-[#E2E8F0] dark:border-emerald-500/30 space-y-1">
                 <button
                   onClick={() => navigate('/yuridik/shartnomalar')}
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/yuridik/shartnomalar'
-                      ? "bg-indigo-50 dark:bg-emerald-500/15 text-indigo-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('sidebar_contracts')}</span>
@@ -210,8 +210,8 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/yuridik/customs'
-                      ? "bg-indigo-50 dark:bg-emerald-500/15 text-indigo-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('sidebar_customs')}</span>
@@ -221,8 +221,8 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/yuridik/shablonlar'
-                      ? "bg-indigo-50 dark:bg-emerald-500/15 text-indigo-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('sidebar_templates')}</span>
@@ -232,8 +232,8 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-left",
                     location.pathname === '/yuridik/compliance'
-                      ? "bg-indigo-50 dark:bg-emerald-500/15 text-indigo-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   <span>{t('sidebar_licenses')}</span>
@@ -251,12 +251,12 @@ export default function Sidebar() {
               className={cn(
                 "w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200",
                 isCashierActive
-                  ? "bg-white dark:bg-emerald-600 text-gray-900 dark:text-white shadow-sm dark:shadow-lg dark:shadow-emerald-950/50"
-                  : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                  ? "bg-[#10B981] dark:bg-emerald-600 text-white shadow-sm shadow-emerald-500/20 dark:shadow-lg dark:shadow-emerald-950/50"
+                  : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
               )}
             >
               <div className="flex items-center space-x-3">
-                <Wallet className={cn("w-5 h-5", isCashierActive ? "text-emerald-500 dark:text-white" : "text-emerald-500 dark:text-emerald-400")} />
+                <Wallet className={cn("w-5 h-5", isCashierActive ? "text-white" : "text-[#10B981] dark:text-emerald-400")} />
                 <span className="font-medium">{t('cashier')}</span>
               </div>
               <ChevronDown className={cn(
@@ -269,17 +269,17 @@ export default function Sidebar() {
               "overflow-hidden transition-all duration-300 ease-in-out",
               openMenus.cashier ? "max-h-60 opacity-100 mt-1" : "max-h-0 opacity-0"
             )}>
-              <div className="ml-4 pl-4 border-l-2 border-emerald-200 dark:border-emerald-500/30 space-y-1">
+              <div className="ml-4 pl-4 border-l-2 border-[#E2E8F0] dark:border-emerald-500/30 space-y-1">
                 <button
                   onClick={() => handleSubItem('/cashier', 'gas')}
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all",
                     isCashierActive && navFilter === 'gas'
-                      ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
-                  <Flame className="w-4 h-4 text-emerald-500" />
+                  <Flame className="w-4 h-4 text-[#10B981]" />
                   <span>{t('gas')}</span>
                 </button>
                 <button
@@ -287,11 +287,11 @@ export default function Sidebar() {
                   className={cn(
                     "w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all",
                     isCashierActive && navFilter === 'petrol'
-                      ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold"
-                      : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                      ? "bg-[#E6F4ED] dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-400 font-bold"
+                      : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   )}
                 >
-                  <Fuel className="w-4 h-4 text-amber-500" />
+                  <Fuel className="w-4 h-4 text-[#10B981]" />
                   <span>{t('petrol')}</span>
                 </button>
               </div>
@@ -308,11 +308,11 @@ export default function Sidebar() {
             className={cn(
               "w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200",
               location.pathname === '/employees'
-                ? "bg-white dark:bg-emerald-600 text-gray-900 dark:text-white shadow-sm dark:shadow-lg dark:shadow-emerald-950/50"
-                : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                ? "bg-[#10B981] dark:bg-emerald-600 text-white shadow-sm shadow-emerald-500/20 dark:shadow-lg dark:shadow-emerald-950/50"
+                : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
             )}
           >
-            <Users className={cn("w-5 h-5", location.pathname === '/employees' ? "text-blue-500 dark:text-white" : "text-blue-500 dark:text-emerald-400")} />
+            <Users className={cn("w-5 h-5", location.pathname === '/employees' ? "text-white" : "text-[#10B981] dark:text-emerald-400")} />
             <span className="font-medium">{t('employees')}</span>
           </button>
           )}
@@ -323,11 +323,11 @@ export default function Sidebar() {
             className={cn(
               "w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200",
               location.pathname === '/settings'
-                ? "bg-white dark:bg-emerald-600 text-gray-900 dark:text-white shadow-sm dark:shadow-lg dark:shadow-emerald-950/50"
-                : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                ? "bg-[#10B981] dark:bg-emerald-600 text-white shadow-sm shadow-emerald-500/20 dark:shadow-lg dark:shadow-emerald-950/50"
+                : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
             )}
           >
-            <Settings className={cn("w-5 h-5", location.pathname === '/settings' ? "text-rose-500 dark:text-white" : "text-rose-500 dark:text-emerald-400")} />
+            <Settings className={cn("w-5 h-5", location.pathname === '/settings' ? "text-white" : "text-[#10B981] dark:text-emerald-400")} />
             <span className="font-medium">{t('settings')}</span>
           </button>
 
@@ -338,11 +338,11 @@ export default function Sidebar() {
             className={cn(
               "w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200",
               location.pathname === '/developer'
-                ? "bg-white dark:bg-emerald-600 text-gray-900 dark:text-white shadow-sm dark:shadow-lg dark:shadow-emerald-950/50"
-                : "text-gray-500 dark:text-[#94A3B8] hover:bg-gray-100 dark:hover:bg-[#161F30] hover:text-gray-900 dark:hover:text-[#F8FAFC]"
+                ? "bg-[#10B981] dark:bg-emerald-600 text-white shadow-sm shadow-emerald-500/20 dark:shadow-lg dark:shadow-emerald-950/50"
+                : "text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#161F30] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
             )}
           >
-            <Key className={cn("w-5 h-5", location.pathname === '/developer' ? "text-yellow-500 dark:text-white" : "text-yellow-500 dark:text-emerald-400")} />
+            <Key className={cn("w-5 h-5", location.pathname === '/developer' ? "text-white" : "text-[#10B981] dark:text-emerald-400")} />
             <span className="font-medium">{t('sidebar.developer')}</span>
           </button>
           )}
@@ -351,14 +351,14 @@ export default function Sidebar() {
       </div>
 
       {/* User Info */}
-      <div className="p-6 border-t border-gray-200 dark:border-[#1E293B] flex items-center justify-between">
+      <div className="p-6 border-t border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-emerald-500/15 flex items-center justify-center text-blue-600 dark:text-emerald-400 font-bold uppercase border border-transparent dark:border-emerald-500/30">
+          <div className="w-10 h-10 rounded-full bg-[#E6F4ED] dark:bg-emerald-500/15 flex items-center justify-center text-[#059669] dark:text-emerald-400 font-bold uppercase border border-[#10B981]/20 dark:border-emerald-500/30">
             {user?.username?.substring(0, 2)}
           </div>
           <div>
-            <p className="text-sm font-semibold text-gray-900 dark:text-[#F8FAFC] capitalize">{user?.username}</p>
-            <p className="text-xs text-gray-500 dark:text-[#94A3B8]">
+            <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] capitalize">{user?.username}</p>
+            <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
               {user?.role === 'ADMIN' ? t('admin_desc') : t('cashier_desc')}
             </p>
           </div>

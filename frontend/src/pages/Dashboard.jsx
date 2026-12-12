@@ -89,17 +89,17 @@ export default function Dashboard() {
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
-          <div className="p-3 bg-indigo-50 dark:bg-emerald-500/15 border border-transparent dark:border-emerald-500/20 rounded-xl">
-            <LayoutDashboard className="w-8 h-8 text-indigo-500 dark:text-emerald-400" />
+          <div className="p-3 bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20 dark:border-emerald-500/20 rounded-xl">
+            <LayoutDashboard className="w-8 h-8 text-[#10B981] dark:text-emerald-400" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-[#F8FAFC]">{t('dashboard')}</h1>
-            <p className="text-gray-500 dark:text-[#94A3B8] mt-1">{t('dashboard_desc')}</p>
+            <h1 className="text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">{t('dashboard')}</h1>
+            <p className="text-[#475569] dark:text-[#94A3B8] mt-1">{t('dashboard_desc')}</p>
           </div>
         </div>
 
         {/* Period Filters */}
-        <div className="flex bg-white dark:bg-[#111827] p-1 rounded-xl shadow-sm border border-gray-100 dark:border-[#1E293B]">
+        <div className="flex bg-[#F1F5F9] dark:bg-[#111827] p-1 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
           {[
             { id: 'daily',   label: t('daily')  },
             { id: 'weekly',  label: t('weekly') },
@@ -112,8 +112,8 @@ export default function Dashboard() {
               className={cn(
                 "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
                 period === p.id
-                  ? "bg-indigo-50 text-indigo-700 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border dark:border-emerald-500/30 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
+                  ? "bg-[#10B981] text-white dark:bg-emerald-500/20 dark:text-emerald-400 dark:border dark:border-emerald-500/30 shadow-sm"
+                  : "text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
               )}
             >{p.label}</button>
           ))}
@@ -127,8 +127,8 @@ export default function Dashboard() {
           className={cn(
             "flex items-center space-x-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all border-2",
             navFilter === 'gas'
-              ? "bg-blue-600 dark:bg-emerald-600 text-white border-blue-600 dark:border-emerald-500 shadow-md shadow-blue-500/30 dark:shadow-emerald-950/50"
-              : "bg-white dark:bg-[#111827] border-gray-200 dark:border-[#1E293B] text-gray-600 dark:text-[#94A3B8] hover:border-blue-400 dark:hover:border-emerald-500/40"
+              ? "bg-[#10B981] dark:bg-emerald-600 text-white border-[#10B981] dark:border-emerald-500 shadow-md shadow-emerald-500/25 dark:shadow-emerald-950/50"
+              : "bg-white dark:bg-[#111827] border-[#E2E8F0] dark:border-[#1E293B] text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] hover:border-[#10B981]/40 dark:hover:border-emerald-500/40"
           )}
         >
           <Flame className="w-4 h-4" />
@@ -139,8 +139,8 @@ export default function Dashboard() {
           className={cn(
             "flex items-center space-x-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all border-2",
             navFilter === 'petrol'
-              ? "bg-amber-500 dark:bg-emerald-600 text-white border-amber-500 dark:border-emerald-500 shadow-md shadow-amber-500/30 dark:shadow-emerald-950/50"
-              : "bg-white dark:bg-[#111827] border-gray-200 dark:border-[#1E293B] text-gray-600 dark:text-[#94A3B8] hover:border-amber-400 dark:hover:border-emerald-500/40"
+              ? "bg-[#10B981] dark:bg-emerald-600 text-white border-[#10B981] dark:border-emerald-500 shadow-md shadow-emerald-500/25 dark:shadow-emerald-950/50"
+              : "bg-white dark:bg-[#111827] border-[#E2E8F0] dark:border-[#1E293B] text-[#475569] dark:text-[#94A3B8] hover:bg-[#F1F5F9] hover:border-[#10B981]/40 dark:hover:border-emerald-500/40"
           )}
         >
           <Fuel className="w-4 h-4" />
@@ -154,7 +154,7 @@ export default function Dashboard() {
       {navFilter === 'gas' && (
         <>
           {/* Gas Sub-tabs: All / Metan / Propan */}
-          <div className="flex bg-white dark:bg-[#111827] p-1 rounded-xl shadow-sm border border-gray-100 dark:border-[#1E293B] w-fit">
+          <div className="flex bg-[#F1F5F9] dark:bg-[#111827] p-1 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#1E293B] w-fit">
             {[
               { id: 'all',     label: t('all') },
               { id: 'methane', label: `🔵 ${t('methane')}`  },
@@ -166,8 +166,8 @@ export default function Dashboard() {
                 className={cn(
                   "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
                   gasTab === tab.id
-                    ? "bg-blue-50 text-blue-700 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border dark:border-emerald-500/30 shadow-sm"
-                    : "text-gray-500 hover:text-gray-700 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
+                    ? "bg-[#10B981] text-white dark:bg-emerald-500/20 dark:text-emerald-400 dark:border dark:border-emerald-500/30 shadow-sm"
+                    : "text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                 )}
               >{tab.label}</button>
             ))}
@@ -175,7 +175,7 @@ export default function Dashboard() {
 
           {loading ? (
             <div className="h-64 flex items-center justify-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#10B981]"></div>
             </div>
           ) : !stats ? (
             <div className="h-64 flex items-center justify-center text-red-500">
@@ -186,15 +186,15 @@ export default function Dashboard() {
               {/* Gas Metrics Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {/* Umumiy Tushum */}
-                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-[#1E293B]">
+                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-sm font-medium text-gray-500 dark:text-[#94A3B8] mb-1">{t('total_revenue')}</p>
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">
-                        {formatCurrency(stats.totalRevenue)} <span className="text-base font-normal dark:text-[#94A3B8]">UZS</span>
+                      <p className="text-sm font-medium text-[#475569] dark:text-[#94A3B8] mb-1">{t('total_revenue')}</p>
+                      <h3 className="text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {formatCurrency(stats.totalRevenue)} <span className="text-base font-normal text-[#475569] dark:text-[#94A3B8]">UZS</span>
                       </h3>
                     </div>
-                    <div className="p-3 bg-green-50 dark:bg-emerald-500/15 border border-transparent dark:border-emerald-500/20 rounded-xl text-green-600 dark:text-emerald-400">
+                    <div className="p-3 bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20 rounded-xl text-[#10B981] dark:text-emerald-400">
                       <TrendingUp className="w-6 h-6" />
                     </div>
                   </div>
@@ -202,58 +202,58 @@ export default function Dashboard() {
 
                 {/* Metan card */}
                 {(gasTab === 'all' || gasTab === 'methane') && (
-                  <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-blue-100 dark:border-[#1E293B]">
+                  <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
                     <div className="flex justify-between items-start">
                       <div>
-                        <p className="text-sm font-medium text-gray-500 dark:text-[#94A3B8] mb-1">{t('methane_sold')}</p>
-                        <h3 className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">
-                          {formatCurrency(stats.fuelSplit.METHANE.volume_m3)} <span className="text-base font-normal dark:text-[#94A3B8]">m³</span>
+                        <p className="text-sm font-medium text-[#475569] dark:text-[#94A3B8] mb-1">{t('methane_sold')}</p>
+                        <h3 className="text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                          {formatCurrency(stats.fuelSplit.METHANE.volume_m3)} <span className="text-base font-normal text-[#475569] dark:text-[#94A3B8]">m³</span>
                         </h3>
-                        <p className="text-xs text-gray-400 dark:text-[#94A3B8] mt-1">{formatCurrency(stats.fuelSplit.METHANE.total_revenue)} UZS</p>
+                        <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(stats.fuelSplit.METHANE.total_revenue)} UZS</p>
                       </div>
-                      <div className="p-3 bg-blue-50 dark:bg-emerald-500/15 border border-transparent dark:border-emerald-500/20 rounded-xl text-blue-600 dark:text-emerald-400">
+                      <div className="p-3 bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20 rounded-xl text-[#10B981] dark:text-emerald-400">
                         <Droplets className="w-6 h-6" />
                       </div>
                     </div>
                     {/* Mini progress */}
-                    <div className="mt-4 h-1.5 bg-blue-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-500 dark:bg-emerald-500 rounded-full" style={{ width: `${Math.min(100, (stats.fuelSplit.METHANE.total_revenue / (stats.totalRevenue || 1)) * 100)}%` }}></div>
+                    <div className="mt-4 h-1.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                      <div className="h-full bg-[#10B981] rounded-full" style={{ width: `${Math.min(100, (stats.fuelSplit.METHANE.total_revenue / (stats.totalRevenue || 1)) * 100)}%` }}></div>
                     </div>
                   </div>
                 )}
 
                 {/* Propan card */}
                 {(gasTab === 'all' || gasTab === 'propane') && (
-                  <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-orange-100 dark:border-[#1E293B]">
+                  <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
                     <div className="flex justify-between items-start">
                       <div>
-                        <p className="text-sm font-medium text-gray-500 dark:text-[#94A3B8] mb-1">{t('propane_sold')}</p>
-                        <h3 className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">
-                          {formatCurrency(stats.fuelSplit.PROPANE.volume_l)} <span className="text-base font-normal dark:text-[#94A3B8]">L</span>
+                        <p className="text-sm font-medium text-[#475569] dark:text-[#94A3B8] mb-1">{t('propane_sold')}</p>
+                        <h3 className="text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                          {formatCurrency(stats.fuelSplit.PROPANE.volume_l)} <span className="text-base font-normal text-[#475569] dark:text-[#94A3B8]">L</span>
                         </h3>
-                        <p className="text-xs text-gray-400 dark:text-[#94A3B8] mt-1">{formatCurrency(stats.fuelSplit.PROPANE.total_revenue)} UZS</p>
+                        <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(stats.fuelSplit.PROPANE.total_revenue)} UZS</p>
                       </div>
-                      <div className="p-3 bg-orange-50 dark:bg-emerald-500/15 border border-transparent dark:border-emerald-500/20 rounded-xl text-orange-600 dark:text-emerald-400">
+                      <div className="p-3 bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20 rounded-xl text-[#059669] dark:text-emerald-400">
                         <Droplets className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="mt-4 h-1.5 bg-orange-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                      <div className="h-full bg-orange-500 dark:bg-green-500 rounded-full" style={{ width: `${Math.min(100, (stats.fuelSplit.PROPANE.total_revenue / (stats.totalRevenue || 1)) * 100)}%` }}></div>
+                    <div className="mt-4 h-1.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                      <div className="h-full bg-[#059669] rounded-full" style={{ width: `${Math.min(100, (stats.fuelSplit.PROPANE.total_revenue / (stats.totalRevenue || 1)) * 100)}%` }}></div>
                     </div>
                   </div>
                 )}
 
                 {/* kWh */}
                 {(gasTab === 'all' || gasTab === 'methane') && (
-                  <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-[#1E293B]">
+                  <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
                     <div className="flex justify-between items-start">
                       <div>
-                        <p className="text-sm font-medium text-gray-500 dark:text-[#94A3B8] mb-1">{t('electricity_consumption_methane')}</p>
-                        <h3 className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">
-                          {stats.fuelSplit.METHANE.avg_kwh_per_m3.toFixed(2)} <span className="text-base font-normal dark:text-[#94A3B8]">kWh/m³</span>
+                        <p className="text-sm font-medium text-[#475569] dark:text-[#94A3B8] mb-1">{t('electricity_consumption_methane')}</p>
+                        <h3 className="text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                          {stats.fuelSplit.METHANE.avg_kwh_per_m3.toFixed(2)} <span className="text-base font-normal text-[#475569] dark:text-[#94A3B8]">kWh/m³</span>
                         </h3>
                       </div>
-                      <div className="p-3 bg-yellow-50 dark:bg-emerald-500/15 border border-transparent dark:border-emerald-500/20 rounded-xl text-yellow-600 dark:text-emerald-400">
+                      <div className="p-3 bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20 rounded-xl text-[#10B981] dark:text-emerald-400">
                         <Activity className="w-6 h-6" />
                       </div>
                     </div>
@@ -263,53 +263,53 @@ export default function Dashboard() {
 
               {/* Payment split */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-[#1E293B]">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-[#F8FAFC] mb-6">{t('payment_share')} ({t('gas')})</h3>
+                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
+                  <h3 className="text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC] mb-6">{t('payment_share')} ({t('gas')})</h3>
                   <div className="space-y-6">
                     <div>
                       <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 dark:text-[#94A3B8]">{t('bank_card')}</span>
-                        <span className="font-bold text-gray-900 dark:text-[#F8FAFC]">{stats.gasPaymentSplit?.BANK_CARD?.percentage?.toFixed(1) || 0}%</span>
+                        <span className="font-medium text-[#1E293B] dark:text-[#94A3B8]">{t('bank_card')}</span>
+                        <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{stats.gasPaymentSplit?.BANK_CARD?.percentage?.toFixed(1) || 0}%</span>
                       </div>
-                      <div className="w-full h-4 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                        <div className="h-full bg-blue-500 dark:bg-emerald-500 rounded-full transition-all" style={{ width: `${stats.gasPaymentSplit?.BANK_CARD?.percentage || 0}%` }}></div>
+                      <div className="w-full h-4 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#10B981] rounded-full transition-all" style={{ width: `${stats.gasPaymentSplit?.BANK_CARD?.percentage || 0}%` }}></div>
                       </div>
-                      <p className="text-sm text-gray-500 dark:text-[#94A3B8] mt-1">{formatCurrency(stats.gasPaymentSplit?.BANK_CARD?.amount || 0)} UZS</p>
+                      <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(stats.gasPaymentSplit?.BANK_CARD?.amount || 0)} UZS</p>
                     </div>
                     <div>
                       <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 dark:text-[#94A3B8]">{t('cash')}</span>
-                        <span className="font-bold text-gray-900 dark:text-[#F8FAFC]">{stats.gasPaymentSplit?.CASH?.percentage?.toFixed(1) || 0}%</span>
+                        <span className="font-medium text-[#1E293B] dark:text-[#94A3B8]">{t('cash')}</span>
+                        <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{stats.gasPaymentSplit?.CASH?.percentage?.toFixed(1) || 0}%</span>
                       </div>
-                      <div className="w-full h-4 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                        <div className="h-full bg-emerald-500 dark:bg-green-500 rounded-full transition-all" style={{ width: `${stats.gasPaymentSplit?.CASH?.percentage || 0}%` }}></div>
+                      <div className="w-full h-4 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#10B981] rounded-full transition-all" style={{ width: `${stats.gasPaymentSplit?.CASH?.percentage || 0}%` }}></div>
                       </div>
-                      <p className="text-sm text-gray-500 dark:text-[#94A3B8] mt-1">{formatCurrency(stats.gasPaymentSplit?.CASH?.amount || 0)} UZS</p>
+                      <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(stats.gasPaymentSplit?.CASH?.amount || 0)} UZS</p>
                     </div>
                     <div>
                       <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 dark:text-[#94A3B8]">{t('mixed')}</span>
-                        <span className="font-bold text-gray-900 dark:text-[#F8FAFC]">{stats.gasPaymentSplit?.MIXED?.percentage?.toFixed(1) || 0}%</span>
+                        <span className="font-medium text-[#1E293B] dark:text-[#94A3B8]">{t('mixed')}</span>
+                        <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{stats.gasPaymentSplit?.MIXED?.percentage?.toFixed(1) || 0}%</span>
                       </div>
-                      <div className="w-full h-4 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                        <div className="h-full bg-purple-500 dark:bg-emerald-600 rounded-full transition-all" style={{ width: `${stats.gasPaymentSplit?.MIXED?.percentage || 0}%` }}></div>
+                      <div className="w-full h-4 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#059669] rounded-full transition-all" style={{ width: `${stats.gasPaymentSplit?.MIXED?.percentage || 0}%` }}></div>
                       </div>
-                      <p className="text-sm text-gray-500 dark:text-[#94A3B8] mt-1">{formatCurrency(stats.gasPaymentSplit?.MIXED?.amount || 0)} UZS</p>
+                      <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(stats.gasPaymentSplit?.MIXED?.amount || 0)} UZS</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-[#1E293B]">
+                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
                   <div className="flex items-center space-x-3 mb-6">
-                    <div className="p-2 bg-blue-50 dark:bg-emerald-500/15 border border-transparent dark:border-emerald-500/20 rounded-lg text-blue-600 dark:text-emerald-400">
+                    <div className="p-2 bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20 rounded-lg text-[#10B981] dark:text-emerald-400">
                       <Flame className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-[#F8FAFC]">{t('gas_comparison')}</h3>
+                    <h3 className="text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">{t('gas_comparison')}</h3>
                   </div>
                   <div className="space-y-4">
                     {[
-                      { key: 'methane', label: t('methane'), revenue: stats.fuelSplit.METHANE.total_revenue, color: 'bg-blue-500 dark:bg-emerald-500' },
-                      { key: 'propane', label: t('propane'), revenue: stats.fuelSplit.PROPANE.total_revenue, color: 'bg-orange-500 dark:bg-green-500' },
+                      { key: 'methane', label: t('methane'), revenue: stats.fuelSplit.METHANE.total_revenue, color: 'bg-[#10B981]' },
+                      { key: 'propane', label: t('propane'), revenue: stats.fuelSplit.PROPANE.total_revenue, color: 'bg-[#059669]' },
                     ].filter(item =>
                       gasTab === 'all' || gasTab === item.key
                     ).map((item) => {
@@ -317,13 +317,13 @@ export default function Dashboard() {
                       return (
                         <div key={item.key}>
                           <div className="flex justify-between mb-1">
-                            <span className="font-medium text-gray-700 dark:text-[#94A3B8]">{item.label}</span>
-                            <span className="font-bold text-gray-900 dark:text-[#F8FAFC]">{pct.toFixed(1)}%</span>
+                            <span className="font-medium text-[#1E293B] dark:text-[#94A3B8]">{item.label}</span>
+                            <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{pct.toFixed(1)}%</span>
                           </div>
-                          <div className="w-full h-4 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
+                          <div className="w-full h-4 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
                             <div className={`h-full ${item.color} rounded-full transition-all`} style={{ width: `${pct}%` }}></div>
                           </div>
-                          <p className="text-sm text-gray-500 dark:text-[#94A3B8] mt-1">{formatCurrency(item.revenue)} UZS</p>
+                          <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(item.revenue)} UZS</p>
                         </div>
                       );
                     })}
@@ -341,7 +341,7 @@ export default function Dashboard() {
       {navFilter === 'petrol' && (
         <>
           {/* Petrol Sub-tabs: All / AI-92 / AI-95 / AI-98 / AI-100 */}
-          <div className="flex bg-white dark:bg-[#111827] p-1 rounded-xl shadow-sm border border-gray-100 dark:border-[#1E293B] w-fit">
+          <div className="flex bg-[#F1F5F9] dark:bg-[#111827] p-1 rounded-xl shadow-sm border border-[#E2E8F0] dark:border-[#1E293B] w-fit">
             {[
               { id: 'all',    label: t('all') },
               { id: 'ai_80',  label: '🟡 AI-80' },
@@ -356,8 +356,8 @@ export default function Dashboard() {
                 className={cn(
                   "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
                   petrolTab === tab.id
-                    ? "bg-amber-50 text-amber-700 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border dark:border-emerald-500/30 shadow-sm"
-                    : "text-gray-500 hover:text-gray-700 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
+                    ? "bg-[#10B981] text-white dark:bg-emerald-500/20 dark:text-emerald-400 dark:border dark:border-emerald-500/30 shadow-sm"
+                    : "text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                 )}
               >{tab.label}</button>
             ))}
@@ -365,7 +365,7 @@ export default function Dashboard() {
 
           {loading ? (
             <div className="h-64 flex items-center justify-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#10B981]"></div>
             </div>
           ) : !stats ? (
             <div className="h-64 flex items-center justify-center text-red-500">
@@ -376,15 +376,15 @@ export default function Dashboard() {
               {/* Petrol Metrics Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {/* Umumiy Tushum */}
-                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-[#1E293B]">
+                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-sm font-medium text-gray-500 dark:text-[#94A3B8] mb-1">{t('total_revenue')}</p>
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">
-                        {formatCurrency(stats.totalRevenue)} <span className="text-base font-normal dark:text-[#94A3B8]">UZS</span>
+                      <p className="text-sm font-medium text-[#475569] dark:text-[#94A3B8] mb-1">{t('total_revenue')}</p>
+                      <h3 className="text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {formatCurrency(stats.totalRevenue)} <span className="text-base font-normal text-[#475569] dark:text-[#94A3B8]">UZS</span>
                       </h3>
                     </div>
-                    <div className="p-3 bg-green-50 dark:bg-emerald-500/15 border border-transparent dark:border-emerald-500/20 rounded-xl text-green-600 dark:text-emerald-400">
+                    <div className="p-3 bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20 rounded-xl text-[#10B981] dark:text-emerald-400">
                       <TrendingUp className="w-6 h-6" />
                     </div>
                   </div>
@@ -402,21 +402,21 @@ export default function Dashboard() {
                   const percent = stats.totalRevenue ? Math.min(100, (revenue / stats.totalRevenue) * 100) : 0;
                   
                   return (
-                    <div key={pt.id} className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-[#1E293B]">
+                    <div key={pt.id} className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
                       <div className="flex justify-between items-start">
                         <div>
-                          <p className="text-sm font-medium text-gray-500 dark:text-[#94A3B8] mb-1">{pt.label} {t('sold')}</p>
-                          <h3 className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">
-                            {formatCurrency(volume)} <span className="text-base font-normal dark:text-[#94A3B8]">L</span>
+                          <p className="text-sm font-medium text-[#475569] dark:text-[#94A3B8] mb-1">{pt.label} {t('sold')}</p>
+                          <h3 className="text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                            {formatCurrency(volume)} <span className="text-base font-normal text-[#475569] dark:text-[#94A3B8]">L</span>
                           </h3>
-                          <p className="text-xs text-gray-400 dark:text-[#94A3B8] mt-1">{formatCurrency(revenue)} UZS</p>
+                          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(revenue)} UZS</p>
                         </div>
-                        <div className={`p-3 rounded-xl ${pt.bg} dark:bg-emerald-500/15 dark:border dark:border-emerald-500/20`}>
-                          <Gauge className={`w-6 h-6 ${pt.textColor} dark:text-emerald-400`} />
+                        <div className="p-3 rounded-xl bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20">
+                          <Gauge className="w-6 h-6 text-[#10B981] dark:text-emerald-400" />
                         </div>
                       </div>
-                      <div className="mt-4 h-1.5 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                        <div className={`h-full ${pt.color} dark:bg-emerald-500 rounded-full transition-all`} style={{ width: `${percent}%` }}></div>
+                      <div className="mt-4 h-1.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#10B981] rounded-full transition-all" style={{ width: `${percent}%` }}></div>
                       </div>
                     </div>
                   );
@@ -425,56 +425,56 @@ export default function Dashboard() {
 
               {/* Payment split (Petrol) */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-[#1E293B]">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-[#F8FAFC] mb-6">{t('payment_share')} ({t('petrol')})</h3>
+                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
+                  <h3 className="text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC] mb-6">{t('payment_share')} ({t('petrol')})</h3>
                   <div className="space-y-6">
                     <div>
                       <div className="flex justify-between mb-2">
-                         <span className="font-medium text-gray-700 dark:text-[#94A3B8]">{t('bank_card')}</span>
-                         <span className="font-bold text-gray-900 dark:text-[#F8FAFC]">{stats.petrolPaymentSplit?.BANK_CARD?.percentage?.toFixed(1) || 0}%</span>
+                         <span className="font-medium text-[#1E293B] dark:text-[#94A3B8]">{t('bank_card')}</span>
+                         <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{stats.petrolPaymentSplit?.BANK_CARD?.percentage?.toFixed(1) || 0}%</span>
                       </div>
-                      <div className="w-full h-4 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                        <div className="h-full bg-blue-500 dark:bg-emerald-500 rounded-full transition-all" style={{ width: `${stats.petrolPaymentSplit?.BANK_CARD?.percentage || 0}%` }}></div>
+                      <div className="w-full h-4 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#10B981] rounded-full transition-all" style={{ width: `${stats.petrolPaymentSplit?.BANK_CARD?.percentage || 0}%` }}></div>
                       </div>
-                      <p className="text-sm text-gray-500 dark:text-[#94A3B8] mt-1">{formatCurrency(stats.petrolPaymentSplit?.BANK_CARD?.amount || 0)} UZS</p>
+                      <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(stats.petrolPaymentSplit?.BANK_CARD?.amount || 0)} UZS</p>
                     </div>
                     <div>
                       <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 dark:text-[#94A3B8]">{t('cash')}</span>
-                        <span className="font-bold text-gray-900 dark:text-[#F8FAFC]">{stats.petrolPaymentSplit?.CASH?.percentage?.toFixed(1) || 0}%</span>
+                        <span className="font-medium text-[#1E293B] dark:text-[#94A3B8]">{t('cash')}</span>
+                        <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{stats.petrolPaymentSplit?.CASH?.percentage?.toFixed(1) || 0}%</span>
                       </div>
-                      <div className="w-full h-4 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                        <div className="h-full bg-emerald-500 dark:bg-green-500 rounded-full transition-all" style={{ width: `${stats.petrolPaymentSplit?.CASH?.percentage || 0}%` }}></div>
+                      <div className="w-full h-4 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#10B981] rounded-full transition-all" style={{ width: `${stats.petrolPaymentSplit?.CASH?.percentage || 0}%` }}></div>
                       </div>
-                      <p className="text-sm text-gray-500 dark:text-[#94A3B8] mt-1">{formatCurrency(stats.petrolPaymentSplit?.CASH?.amount || 0)} UZS</p>
+                      <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(stats.petrolPaymentSplit?.CASH?.amount || 0)} UZS</p>
                     </div>
                     <div>
                       <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 dark:text-[#94A3B8]">{t('mixed')}</span>
-                        <span className="font-bold text-gray-900 dark:text-[#F8FAFC]">{stats.petrolPaymentSplit?.MIXED?.percentage?.toFixed(1) || 0}%</span>
+                        <span className="font-medium text-[#1E293B] dark:text-[#94A3B8]">{t('mixed')}</span>
+                        <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{stats.petrolPaymentSplit?.MIXED?.percentage?.toFixed(1) || 0}%</span>
                       </div>
-                      <div className="w-full h-4 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
-                        <div className="h-full bg-purple-500 dark:bg-emerald-600 rounded-full transition-all" style={{ width: `${stats.petrolPaymentSplit?.MIXED?.percentage || 0}%` }}></div>
+                      <div className="w-full h-4 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#059669] rounded-full transition-all" style={{ width: `${stats.petrolPaymentSplit?.MIXED?.percentage || 0}%` }}></div>
                       </div>
-                      <p className="text-sm text-gray-500 dark:text-[#94A3B8] mt-1">{formatCurrency(stats.petrolPaymentSplit?.MIXED?.amount || 0)} UZS</p>
+                      <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(stats.petrolPaymentSplit?.MIXED?.amount || 0)} UZS</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-[#1E293B]">
+                <div className="bg-white dark:bg-[#111827] rounded-2xl p-6 shadow-sm border border-[#E2E8F0] dark:border-[#1E293B]">
                   <div className="flex items-center space-x-3 mb-6">
-                    <div className="p-2 bg-amber-50 dark:bg-emerald-500/15 border border-transparent dark:border-emerald-500/20 rounded-lg text-amber-600 dark:text-emerald-400">
+                    <div className="p-2 bg-[#E6F4ED] dark:bg-emerald-500/15 border border-[#10B981]/20 rounded-lg text-[#10B981] dark:text-emerald-400">
                       <Fuel className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-[#F8FAFC]">{t('petrol_comparison')}</h3>
+                    <h3 className="text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">{t('petrol_comparison')}</h3>
                   </div>
                   <div className="space-y-4">
                     {[
-                      { label: 'AI-80', revenue: stats.fuelSplit.AI_80?.total_revenue, color: 'bg-amber-400 dark:bg-emerald-400' },
-                      { label: 'AI-92', revenue: stats.fuelSplit.AI_92?.total_revenue, color: 'bg-orange-400 dark:bg-emerald-500' },
-                      { label: 'AI-95', revenue: stats.fuelSplit.AI_95?.total_revenue, color: 'bg-red-400 dark:bg-green-500' },
-                      { label: 'AI-98', revenue: stats.fuelSplit.AI_98?.total_revenue, color: 'bg-purple-400 dark:bg-emerald-600' },
-                      { label: 'AI-100', revenue: stats.fuelSplit.AI_100?.total_revenue, color: 'bg-emerald-400 dark:bg-green-400' },
+                      { label: 'AI-80', revenue: stats.fuelSplit.AI_80?.total_revenue, color: 'bg-[#10B981]' },
+                      { label: 'AI-92', revenue: stats.fuelSplit.AI_92?.total_revenue, color: 'bg-[#059669]' },
+                      { label: 'AI-95', revenue: stats.fuelSplit.AI_95?.total_revenue, color: 'bg-[#10B981]' },
+                      { label: 'AI-98', revenue: stats.fuelSplit.AI_98?.total_revenue, color: 'bg-[#047857]' },
+                      { label: 'AI-100', revenue: stats.fuelSplit.AI_100?.total_revenue, color: 'bg-[#22C55E]' },
                     ].filter(item =>
                       petrolTab === 'all' ||
                       (petrolTab === 'ai_80' && item.label === 'AI-80') ||
@@ -487,13 +487,13 @@ export default function Dashboard() {
                       return (
                         <div key={item.label}>
                           <div className="flex justify-between mb-1">
-                            <span className="font-medium text-gray-700 dark:text-[#94A3B8]">{item.label}</span>
-                            <span className="font-bold text-gray-900 dark:text-[#F8FAFC]">{pct.toFixed(1)}%</span>
+                            <span className="font-medium text-[#1E293B] dark:text-[#94A3B8]">{item.label}</span>
+                            <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{pct.toFixed(1)}%</span>
                           </div>
-                          <div className="w-full h-4 bg-gray-100 dark:bg-[#1E293B] rounded-full overflow-hidden">
+                          <div className="w-full h-4 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
                             <div className={`h-full ${item.color} rounded-full transition-all`} style={{ width: `${pct}%` }}></div>
                           </div>
-                          <p className="text-sm text-gray-500 dark:text-[#94A3B8] mt-1">{formatCurrency(item.revenue)} UZS</p>
+                          <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">{formatCurrency(item.revenue)} UZS</p>
                         </div>
                       );
                     })}

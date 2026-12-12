@@ -24,14 +24,16 @@
   }
 
   :root {
-    --bg-main: #f9fafb;
-    --bg-sidebar: #f9fafb;
-    --bg-card: #ffffff;
-    --border-subtle: #e5e7eb;
-    --text-primary: #111827;
-    --text-secondary: #6b7280;
-    --accent-green: #10b981;
+    --bg-main: #FFFFFF;
+    --bg-sidebar: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --border-subtle: #E2E8F0;
+    --border-green: #E6F4ED;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --accent-green: #10B981;
     --accent-green-hover: #059669;
+    --accent-green-dark: #047857;
   }
 
   .dark {
@@ -49,7 +51,9 @@
   }
 
   body {
-    @apply bg-gray-50 text-gray-900 transition-colors duration-200;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    @apply transition-colors duration-200;
   }
 
   .dark body {
