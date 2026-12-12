@@ -5,7 +5,7 @@ import ruLocale from '../locales/ru.json';
 export const translations = {
   UZ: {
     ...uzLocale,
-    dashboard: "Dashboard",
+    dashboard: "Boshqaruv paneli",
     cashier: "Kassa",
     hardware: "Uskunalar",
     settings: "Sozlamalar",

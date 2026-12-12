@@ -30,6 +30,18 @@ export default function ActivityLogs() {
   });
 
   const [searchTerm, setSearchTerm] = useState('');
+
+  const DEFAULT_ACTION_KEYS = {
+    "Metan narxini 3800 dan 4000 ga o'zgartirdi": "activity_logs.action_1",
+    "Yangi kalonka qo'shdi #6": "activity_logs.action_2",
+    "3,000,000 UZS chiqim kiritdi (Xodim oyligi)": "activity_logs.action_3",
+    "Yangi xodim qo'shdi: Sodiqov Usmonjon": "activity_logs.action_4",
+    "Buyurtmani yakunladi #12 (Methane, 20 m³)": "activity_logs.action_5",
+  };
+
+  const translateAction = (action) => (
+    DEFAULT_ACTION_KEYS[action] ? t(DEFAULT_ACTION_KEYS[action]) : action
+  );
   
   // Edit modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -41,7 +53,8 @@ export default function ActivityLogs() {
 
   const filteredLogs = logs.filter(log => 
     log.user.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    log.action.toLowerCase().includes(searchTerm.toLowerCase())
+    log.action.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    translateAction(log.action).toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const toDatetimeLocal = (str) => {
@@ -158,7 +171,7 @@ export default function ActivityLogs() {
                     </div>
                   </td>
                   <td className="p-5 text-sm font-semibold text-gray-800 dark:text-gray-200">
-                    {log.action}
+                    {translateAction(log.action)}
                   </td>
                   <td className="p-5 text-sm text-gray-500 dark:text-gray-400 font-mono">
                     <div className="flex items-center space-x-2">
@@ -216,7 +229,7 @@ export default function ActivityLogs() {
                   value={editUser}
                   onChange={(e) => setEditUser(e.target.value)}
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold"
-                  placeholder="Foydalanuvchi nomi"
+                  placeholder={t('activity_logs.user_placeholder')}
                 />
               </div>
 
@@ -228,7 +241,7 @@ export default function ActivityLogs() {
                   onChange={(e) => setEditAction(e.target.value)}
                   rows="3"
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm"
-                  placeholder="Harakat tafsilotlari..."
+                  placeholder={t('activity_logs.action_placeholder')}
                 />
               </div>
 

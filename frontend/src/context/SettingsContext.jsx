@@ -48,12 +48,11 @@ export const SettingsProvider = ({ children }) => {
       { id: 'ai95', name: 'Benzin AI-95', category: 'BENZIN', unit: 'L', price: 12800, remaining: 11500, maxCapacity: 30000 },
       { id: 'ai98', name: 'Benzin AI-98', category: 'BENZIN', unit: 'L', price: 14500, remaining: 8000, maxCapacity: 20000 },
       { id: 'ai100', name: 'Benzin AI-100', category: 'BENZIN', unit: 'L', price: 16800, remaining: 5000, maxCapacity: 15000 },
-      { id: 'elektr', name: 'Elektr (DC Fast)', category: 'ELEKTR', unit: 'kWh', price: 2200, remaining: 99999, maxCapacity: 100000 },
     ];
     const saved = localStorage.getItem('ecogas_fuels');
     if (saved) {
       try {
-        const parsed = JSON.parse(saved);
+        const parsed = JSON.parse(saved).filter(pf => pf.id !== 'elektr' && pf.category !== 'ELEKTR');
         // If parsed is missing the newly added fuels, we can merge them or just trust parsed if it's there.
         // For now, we trust parsed, but the user might not see new ones if they already saved state.
         // To force update, we could merge. A simple way:

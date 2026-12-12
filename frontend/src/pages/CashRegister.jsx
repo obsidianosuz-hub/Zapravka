@@ -64,7 +64,7 @@ export default function CashRegister() {
     if (!amount) return;
 
     if (modalMode === 'TRANSFER' && sourceKassa === targetKassa) {
-      alert("Bir xil kassaga o'tkazma qilib bo'lmaydi.");
+      alert(t('cash_register.same_kassa_error') || "Bir xil kassaga o'tkazma qilib bo'lmaydi.");
       return;
     }
 
@@ -270,10 +270,10 @@ export default function CashRegister() {
                   </td>
                   <td className="py-3 text-right">
                     <div className="flex justify-end space-x-2">
-                      <button onClick={() => handleEdit(tx)} className="p-1.5 text-gray-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors" title="Tahrirlash">
+                      <button onClick={() => handleEdit(tx)} className="p-1.5 text-gray-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors" title={t('cash_register.edit') || "Tahrirlash"}>
                         <Edit2 className="w-4 h-4" />
                       </button>
-                      <button onClick={() => handleDelete(tx.id)} className="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors" title="O'chirish">
+                      <button onClick={() => handleDelete(tx.id)} className="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors" title={t('cash_register.delete') || "O'chirish"}>
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -368,7 +368,7 @@ export default function CashRegister() {
                       type="text"
                       value={partner}
                       onChange={(e) => setPartner(e.target.value)}
-                      placeholder="MChJ, Ism, yoki tashkilot"
+                      placeholder={t('cash_register.placeholder_partner') || "MChJ, Ism, yoki tashkilot"}
                       className="w-full p-2.5 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl font-medium text-sm text-gray-900 dark:text-white"
                     />
                   </div>

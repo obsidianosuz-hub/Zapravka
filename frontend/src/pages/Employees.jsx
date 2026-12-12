@@ -55,7 +55,7 @@ export default function Employees() {
     }
 
     if (pinCode.length !== 4) {
-      setFormError("PIN-kod roppa-rosa 4 xonali bo'lishi lozim");
+      setFormError(t('emp_page.pin_error'));
       return;
     }
 
@@ -88,7 +88,7 @@ export default function Employees() {
       setIsModalOpen(false);
     } catch (err) {
       console.error(err);
-      setFormError(err.response?.data?.error || "Xodim qo'shishda xatolik yuz berdi");
+      setFormError(err.response?.data?.error || t('emp_page.save_error'));
     } finally {
       setSubmitting(false);
     }
@@ -109,13 +109,13 @@ export default function Employees() {
   };
 
   const handleDeleteEmployee = async (id) => {
-    if (window.confirm("Rostdan ham bu xodimni o'chirmoqchimisiz?")) {
+    if (window.confirm(t('emp_page.confirm_delete'))) {
       try {
         await axios.delete(`${axios.defaults.baseURL}/api/auth/users/${id}`);
         setEmployees(prev => prev.filter(emp => emp.id !== id));
       } catch (err) {
         console.error("Xodimni o'chirishda xatolik", err);
-        alert(err.response?.data?.error || "Xodimni o'chirishda xatolik yuz berdi");
+        alert(err.response?.data?.error || t('emp_page.delete_error'));
       }
     }
   };
@@ -157,8 +157,8 @@ export default function Employees() {
       ) : employees.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-3xl">
           <Users className="w-12 h-12 text-gray-400 mb-4" />
-          <h3 className="text-xl font-bold text-gray-700 dark:text-gray-300 mb-1">Xodimlar topilmadi</h3>
-          <p className="text-gray-500 dark:text-gray-400 mb-4">Hozircha hech qanday xodim qo'shilmagan.</p>
+          <h3 className="text-xl font-bold text-gray-700 dark:text-gray-300 mb-1">{t('emp_page.empty_title')}</h3>
+          <p className="text-gray-500 dark:text-gray-400 mb-4">{t('emp_page.empty_desc')}</p>
         </div>
       ) : (
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden transition-colors duration-200">
@@ -171,7 +171,7 @@ export default function Employees() {
                   <th className="p-5 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{t('role')}</th>
                   <th className="p-5 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{t('contact')}</th>
                   <th className="p-5 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{t('joined_date')}</th>
-                  <th className="p-5 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">Amallar</th>
+                  <th className="p-5 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">{t('emp_page.col_actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700/50">
@@ -236,21 +236,21 @@ export default function Employees() {
                     <td className="p-5 text-sm text-gray-600 dark:text-gray-300">
                       <div className="flex items-center space-x-2">
                         <Calendar className="w-4 h-4 text-gray-400" />
-                        <span>{emp.createdAt ? new Date(emp.createdAt).toLocaleDateString() : 'Noma\'lum'}</span>
+                        <span>{emp.createdAt ? new Date(emp.createdAt).toLocaleDateString() : t('emp_page.unknown')}</span>
                       </div>
                     </td>
                     <td className="p-5 text-right space-x-2 whitespace-nowrap">
                       <button
                         onClick={() => handleEditClick(emp)}
                         className="p-2 text-gray-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors"
-                        title="Tahrirlash"
+                        title={t('emp_page.edit')}
                       >
                         <Edit className="w-5 h-5" />
                       </button>
                       <button
                         onClick={() => handleDeleteEmployee(emp.id)}
                         className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors"
-                        title="O'chirish"
+                        title={t('emp_page.delete')}
                       >
                         <Trash2 className="w-5 h-5" />
                       </button>
@@ -269,7 +269,7 @@ export default function Employees() {
           <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-700 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-700/50">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white">{editingId ? "Xodim ma'lumotlarini tahrirlash" : t('add_emp')}</h3>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">{editingId ? t('emp_page.edit_title') : t('add_emp')}</h3>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
@@ -296,7 +296,7 @@ export default function Employees() {
                     onChange={(e) => setName(e.target.value)}
                     autoComplete="off"
                     className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm"
-                    placeholder="Masalan: Vali Aliyev"
+                    placeholder={t('emp_page.ph_name')}
                   />
                 </div>
                 <div>
@@ -308,7 +308,7 @@ export default function Employees() {
                     onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s/g, ''))}
                     autoComplete="off"
                     className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm"
-                    placeholder="Masalan: aliyev_v"
+                    placeholder={t('emp_page.ph_username')}
                   />
                 </div>
               </div>
@@ -352,7 +352,7 @@ export default function Employees() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">Telegram Manzili (Username)</label>
+                  <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">{t('emp_page.telegram_label')}</label>
                   <input
                     type="text"
                     value={telegramHandle}
@@ -398,13 +398,13 @@ export default function Employees() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">Email Manzili</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5 pl-1">{t('emp_page.email_label')}</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm"
-                  placeholder="masalan: xodim@ecogas.uz"
+                  placeholder={t('emp_page.ph_email')}
                 />
               </div>
 

@@ -11,7 +11,7 @@ import { twMerge } from 'tailwind-merge';
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 export default function MainLayout() {
-  const { selectedBranchId, setSelectedBranchId } = useSettings();
+  const { selectedBranchId, setSelectedBranchId, t } = useSettings();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [branches, setBranches] = useState([]);
@@ -22,18 +22,18 @@ export default function MainLayout() {
   const [notifications, setNotifications] = useState([
     {
       id: "alert-1",
-      title: "⚠️ Yoqilg'i kam qoldi!",
-      message: "EcoGas Bosh Filial: Propan baki xavfli darajada kam! (Hozirgi qoldiq: 850 Litr)",
-      time: "Hozirgina",
+      titleKey: "notifications.alert_1_title",
+      messageKey: "notifications.alert_1_message",
+      timeKey: "notifications.alert_1_time",
       route: "/dashboard",
       unread: true,
       severity: "critical"
     },
     {
       id: "alert-2",
-      title: "⚠️ Metrologiya muddati tugamoqda",
-      message: "Yunusobod filiali: 1-kolonka metrologiya qiyoslash muddati tugashiga 10 kun qoldi!",
-      time: "1 soat avval",
+      titleKey: "notifications.alert_2_title",
+      messageKey: "notifications.alert_2_message",
+      timeKey: "notifications.alert_2_time",
       route: "/yuridik/compliance",
       unread: true,
       severity: "warning"
@@ -66,12 +66,12 @@ export default function MainLayout() {
   };
 
   return (
-    <div className="flex h-screen w-full bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <div className="flex h-screen w-full bg-gray-50 dark:bg-[#090D16] transition-colors duration-200">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Header Bar */}
         {user?.role === 'ADMIN' && (
-          <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700/50 px-8 py-4 flex items-center justify-between transition-colors duration-200 relative z-35">
+          <header className="bg-white dark:bg-[#0B1120] border-b border-gray-200 dark:border-[#1E293B] px-8 py-4 flex items-center justify-between transition-colors duration-200 relative z-35">
             <div>
               {/* Left blank or custom logo */}
             </div>
@@ -81,15 +81,15 @@ export default function MainLayout() {
               <div className="relative">
                 <button
                   onClick={() => setIsNotifOpen(!isNotifOpen)}
-                  className="p-2.5 bg-gray-55 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 rounded-xl relative hover:scale-105 active:scale-95 transition-all"
+                  className="p-2.5 bg-gray-50 dark:bg-[#111827] border border-gray-200 dark:border-[#1E293B] hover:border-gray-300 dark:hover:border-emerald-500/40 rounded-xl relative hover:scale-105 active:scale-95 transition-all"
                 >
                   {unreadCount > 0 ? (
-                    <BellRing className="w-5 h-5 text-amber-500 animate-bounce" />
+                    <BellRing className="w-5 h-5 text-emerald-500 animate-bounce" />
                   ) : (
-                    <Bell className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                    <Bell className="w-5 h-5 text-gray-500 dark:text-[#94A3B8]" />
                   )}
                   {unreadCount > 0 && (
-                    <span className="bg-red-500 text-white rounded-full text-[10px] w-4 h-4 flex items-center justify-center absolute -top-1 -right-1 font-bold border border-[#0f172a]">
+                    <span className="bg-emerald-500 text-white rounded-full text-[10px] w-4 h-4 flex items-center justify-center absolute -top-1 -right-1 font-bold border border-[#090D16]">
                       {unreadCount}
                     </span>
                   )}
@@ -97,22 +97,22 @@ export default function MainLayout() {
 
                 {/* Dropdown Menu */}
                 {isNotifOpen && (
-                  <div className="bg-[#1e293b] border border-slate-800 shadow-2xl rounded-2xl p-4 w-80 absolute right-0 mt-2 z-50 animate-in fade-in slide-in-from-top-2 duration-155 text-white space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <span className="font-bold text-sm">Bildirishnomalar</span>
+                  <div className="bg-[#111827] border border-[#1E293B] shadow-2xl rounded-2xl p-4 w-80 absolute right-0 mt-2 z-50 animate-in fade-in slide-in-from-top-2 duration-155 text-[#F8FAFC] space-y-3">
+                    <div className="flex items-center justify-between border-b border-[#1E293B] pb-2">
+                      <span className="font-bold text-sm">{t('notifications.title')}</span>
                       {unreadCount > 0 && (
                         <button
                           onClick={handleMarkAllRead}
-                          className="text-[10px] bg-slate-900 hover:bg-slate-850 px-2 py-1 rounded text-indigo-400 font-bold transition-all"
+                          className="text-[10px] bg-[#161F30] hover:bg-[#1E293B] px-2 py-1 rounded text-emerald-400 font-bold transition-all"
                         >
-                          Barchasini o'qildi qilish
+                          {t('notifications.mark_all_read')}
                         </button>
                       )}
                     </div>
                     
                     <div className="space-y-2 max-h-60 overflow-y-auto divide-y divide-slate-800/50">
                       {notifications.length === 0 ? (
-                        <p className="text-xs text-slate-455 text-center py-4">Yangi bildirishnomalar mavjud emas</p>
+                        <p className="text-xs text-slate-455 text-center py-4">{t('notifications.empty')}</p>
                       ) : (
                         notifications.map(n => (
                           <div 
@@ -124,10 +124,10 @@ export default function MainLayout() {
                             )}
                           >
                             <div className="flex items-center justify-between">
-                              <span className="text-base font-bold text-white block">{n.title}</span>
-                              <span className="text-xs text-slate-400">{n.time}</span>
+                              <span className="text-base font-bold text-white block">{t(n.titleKey)}</span>
+                              <span className="text-xs text-slate-400">{t(n.timeKey)}</span>
                             </div>
-                            <p className="text-sm text-slate-200 leading-relaxed">{n.message}</p>
+                            <p className="text-sm text-slate-200 leading-relaxed">{t(n.messageKey)}</p>
                           </div>
                         ))
                       )}
@@ -162,7 +162,7 @@ export default function MainLayout() {
             className="absolute top-8 right-8 flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-medium shadow-lg shadow-blue-500/10 active:scale-95 transition-all cursor-pointer text-sm"
           >
             <X className="w-4 h-4" />
-            <span>Sahifaga o'tish</span>
+            <span>{t('notifications.go_to_page')}</span>
           </button>
 
           {/* Centered warning content */}
@@ -174,21 +174,21 @@ export default function MainLayout() {
                 ? 'bg-red-500/10 text-red-400 border border-red-500/25' 
                 : 'bg-amber-500/10 text-amber-400 border border-amber-500/25'
             }`}>
-              {selectedAlert.severity === 'critical' ? 'MUHIM (CRITICAL)' : 'DIQQAT (WARNING)'}
+              {selectedAlert.severity === 'critical' ? t('notifications.severity_critical') : t('notifications.severity_warning')}
             </span>
 
             {/* Large Title */}
             <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight text-center">
-              {selectedAlert.title}
+              {t(selectedAlert.titleKey)}
             </h2>
 
             {/* Message Box */}
             <div className="w-full max-w-2xl bg-slate-900/50 border border-slate-800/80 p-8 rounded-2xl text-lg md:text-xl text-slate-200 text-center leading-relaxed shadow-inner">
-              {selectedAlert.message}
+              {t(selectedAlert.messageKey)}
             </div>
 
             {/* Timestamp */}
-            <span className="text-xs text-slate-450 font-semibold">{selectedAlert.time}</span>
+            <span className="text-xs text-slate-450 font-semibold">{t(selectedAlert.timeKey)}</span>
 
           </div>
         </div>

@@ -23,12 +23,38 @@
     filter: sepia(0.3) brightness(0.9) contrast(0.9) !important;
   }
 
+  :root {
+    --bg-main: #f9fafb;
+    --bg-sidebar: #f9fafb;
+    --bg-card: #ffffff;
+    --border-subtle: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --accent-green: #10b981;
+    --accent-green-hover: #059669;
+  }
+
+  .dark {
+    --bg-main: #090D16;
+    --bg-sidebar: #0B1120;
+    --bg-card: #111827;
+    --bg-panel: #161F30;
+    --border-subtle: #1E293B;
+    --border-strong: #263244;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --accent-green: #10B981;
+    --accent-green-hover: #059669;
+    --accent-green-bright: #22C55E;
+  }
+
   body {
     @apply bg-gray-50 text-gray-900 transition-colors duration-200;
   }
 
   .dark body {
-    @apply bg-gray-900 text-gray-100;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
   }
 
   @keyframes fill {

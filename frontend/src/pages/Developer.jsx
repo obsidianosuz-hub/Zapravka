@@ -39,6 +39,14 @@ export default function Developer() {
   const [deviceName, setDeviceName] = useState('');
   const [copiedId, setCopiedId] = useState(null);
 
+  const DEVICE_NAME_KEYS = {
+    "Asosiy Darvoza Kamerasi (LPR)": "developer.default_device_1",
+    "Kassa Rezerv Kamerasi": "developer.default_device_2",
+  };
+
+  const translateDeviceName = (name) => (DEVICE_NAME_KEYS[name] ? t(DEVICE_NAME_KEYS[name]) : name);
+  const translateLastSeen = (val) => (val === 'Hali ulanmagan' ? t('developer.not_connected') : val);
+
   const handleCreateKey = (e) => {
     e.preventDefault();
     if (!deviceName.trim()) return;
@@ -61,15 +69,15 @@ export default function Developer() {
     setDevices(updated);
     localStorage.setItem('developerApiKeys', JSON.stringify(updated));
     setDeviceName('');
-    triggerToast("Yangi API Kalit muvaffaqiyatli yaratildi!");
+    triggerToast(t('developer.toast_created'));
   };
 
   const handleDeleteKey = (id) => {
-    if (window.confirm("Ushbu uskunani va uning API kalitini o'chirmoqchimisiz?")) {
+    if (window.confirm(t('developer.confirm_delete'))) {
       const updated = devices.filter(d => d.id !== id);
       setDevices(updated);
       localStorage.setItem('developerApiKeys', JSON.stringify(updated));
-      triggerToast("API Kalit o'chirildi.");
+      triggerToast(t('developer.toast_deleted'));
     }
   };
 
@@ -118,10 +126,10 @@ export default function Developer() {
       await axios.put(`${axios.defaults.baseURL}/api/auth/users/${emp.id}`, {
         telegramChatId: value
       });
-      triggerToast("Telegram Chat ID muvaffaqiyatli saqlandi!");
+      triggerToast(t('developer.toast_chat_saved'));
     } catch (err) {
       console.error(err);
-      triggerToast("Xatolik: Chat ID saqlanmadi");
+      triggerToast(t('developer.toast_chat_error'));
     }
   };
 
@@ -217,7 +225,7 @@ export default function Developer() {
               {devices.length === 0 ? (
                 <div className="text-center py-16 text-gray-600 dark:text-gray-450 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl">
                   <Terminal className="w-12 h-12 mx-auto mb-3 opacity-20" />
-                  <p className="font-semibold text-sm">Hali birorta uskuna qo'shilmagan.</p>
+                  <p className="font-semibold text-sm">{t('developer.empty_devices')}</p>
                 </div>
               ) : (
                 <table className="w-full text-left border-collapse">
@@ -239,7 +247,7 @@ export default function Developer() {
                             <div className="p-2 bg-emerald-500/10 text-emerald-500 rounded-lg">
                               <Camera className="w-4 h-4" />
                             </div>
-                            <span className="text-sm font-bold text-gray-900 dark:text-white">{d.name}</span>
+                            <span className="text-sm font-bold text-gray-900 dark:text-white">{translateDeviceName(d.name)}</span>
                           </div>
                         </td>
                         <td className="py-4">
@@ -249,7 +257,7 @@ export default function Developer() {
                               ? "bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400"
                               : "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400"
                           )}>
-                            {d.lastSeen}
+                            {translateLastSeen(d.lastSeen)}
                           </span>
                         </td>
                         <td className="py-4 font-mono text-xs">
@@ -260,7 +268,7 @@ export default function Developer() {
                             <button
                               onClick={() => handleCopyKey(d.id, d.apiKey)}
                               className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-gray-500 hover:text-gray-950 dark:hover:text-white transition-colors"
-                              title="API kalitni nusxalash"
+                              title={t('developer.copy_key')}
                             >
                               {copiedId === d.id ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
                             </button>
@@ -270,7 +278,7 @@ export default function Developer() {
                           <button
                             onClick={() => handleDeleteKey(d.id)}
                             className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
-                            title="O'chirish"
+                            title={t('developer.delete')}
                           >
                             <Trash2 className="w-4.5 h-4.5" />
                           </button>
@@ -293,14 +301,14 @@ export default function Developer() {
               <div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white flex items-center space-x-2">
                   <Send className="w-6 h-6 text-sky-500" />
-                  <span>Telegram Bot & Xodimlar</span>
+                  <span>{t('developer.tg_title')}</span>
                 </h3>
                 <p className="text-sm text-gray-550 dark:text-gray-400 mt-1 max-w-3xl">
-                  Xodimlar Telegram bot orqali bildirishnomalar olishi yoki tasdiqlash funksiyalaridan foydalanishi uchun ularning shaxsiy Chat ID larini bu yerda biriktiring.
+                  {t('developer.tg_desc')}
                 </p>
               </div>
               <span className="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider w-fit">
-                Integratsiya
+                {t('developer.tg_badge')}
               </span>
             </div>
 
@@ -308,11 +316,11 @@ export default function Developer() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-xs font-bold uppercase tracking-wider">
-                    <th className="pb-4 w-20 text-center">Avatar</th>
-                    <th className="pb-4">Xodim (Ism Sharif)</th>
-                    <th className="pb-4">Telegram & Rol</th>
-                    <th className="pb-4">Telegram Chat ID</th>
-                    <th className="pb-4 text-right">Amallar</th>
+                    <th className="pb-4 w-20 text-center">{t('developer.tg_col_avatar')}</th>
+                    <th className="pb-4">{t('developer.tg_col_emp')}</th>
+                    <th className="pb-4">{t('developer.tg_col_role')}</th>
+                    <th className="pb-4">{t('developer.tg_col_chat_id')}</th>
+                    <th className="pb-4 text-right">{t('developer.tg_col_actions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
@@ -329,7 +337,7 @@ export default function Developer() {
                       <td className="py-4 space-y-1">
                         <div className="flex items-center space-x-1.5 text-xs text-sky-600 dark:text-sky-400 font-bold">
                           <Send className="w-3 h-3" />
-                          <span>{emp.telegramHandle || '@yozilmagan'}</span>
+                          <span>{emp.telegramHandle || t('developer.tg_not_set')}</span>
                         </div>
                         <span className={cn(
                           "inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black uppercase border",
@@ -337,7 +345,7 @@ export default function Developer() {
                             ? "bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-900/30"
                             : "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30"
                         )}>
-                          {emp.role === 'ADMIN' ? 'Administrator' : 'Kassir'}
+                          {emp.role === 'ADMIN' ? t('developer.role_admin') : t('developer.role_cashier')}
                         </span>
                       </td>
                       <td className="py-4">
@@ -345,7 +353,7 @@ export default function Developer() {
                           type="text"
                           value={chatIds[emp.username] || ''}
                           onChange={(e) => handleChatIdChange(emp.username, e.target.value)}
-                          placeholder="Chat ID (masalan: 1412501744)"
+                          placeholder={t('developer.tg_chat_ph')}
                           className="w-56 p-2 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-1 focus:ring-emerald-500/50"
                         />
                       </td>
@@ -355,7 +363,7 @@ export default function Developer() {
                           className="inline-flex items-center space-x-1.5 bg-amber-500/10 text-amber-500 dark:text-amber-400 hover:bg-amber-500 hover:text-black dark:hover:text-black transition-colors px-3 py-1.5 rounded-lg text-xs font-semibold"
                         >
                           <Save className="w-3.5 h-3.5" />
-                          <span>Saqlash</span>
+                          <span>{t('developer.tg_save')}</span>
                         </button>
                       </td>
                     </tr>

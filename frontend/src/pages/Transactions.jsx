@@ -29,6 +29,27 @@ export default function Transactions() {
 
   const isFuel = category === "Yoqilg'i xaridi";
 
+  const CATEGORY_KEYS = {
+    "Inkassatsiya": "collection",
+    "Boshqa kirim": "transactions.other_income",
+    "Yoqilg'i xaridi": "fuel_purchase",
+    "Xodim oyligi": "employee_salary",
+    "Ijara va soliqlar": "transactions.rent_and_taxes",
+    "Boshqa chiqim": "transactions.other_expense",
+  };
+
+  const DEFAULT_NOTE_KEYS = {
+    "Kassa tushumi yig'ib olindi": "transactions.note_collection",
+    "Propane zaxirasi uchun xarid": "transactions.note_propane",
+    "Kassir KPI va oylik maoshi": "transactions.note_salary",
+  };
+
+  const translateCategory = (cat) => (CATEGORY_KEYS[cat] ? t(CATEGORY_KEYS[cat]) : cat);
+  const translateNote = (note) => {
+    if (!note) return '---';
+    return DEFAULT_NOTE_KEYS[note] ? t(DEFAULT_NOTE_KEYS[note]) : note;
+  };
+
   const handleOpenModal = (mode) => {
     setModalType(mode);
     setCategory(mode === 'kirim' ? 'Inkassatsiya' : 'Yoqilg\'i xaridi');
@@ -110,10 +131,10 @@ export default function Transactions() {
                         ? "bg-purple-50 text-purple-700 dark:bg-purple-950/30 dark:text-purple-400" 
                         : "bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400"
                     )}>
-                      {log.mode === 'financial' ? 'Moliyaviy' : 'Yoqilg\'i'}
+                      {log.mode === 'financial' ? t('transactions.mode_financial') : t('transactions.mode_fuel')}
                     </span>
                   </td>
-                  <td className="p-5 font-bold text-gray-900 dark:text-white">{log.category}</td>
+                  <td className="p-5 font-bold text-gray-900 dark:text-white">{translateCategory(log.category)}</td>
                   <td className="p-5 text-sm font-black">{log.amount}</td>
                   <td className="p-5">
                     <span className={cn(
@@ -123,10 +144,10 @@ export default function Transactions() {
                         : "bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-400"
                     )}>
                       {log.type === 'Kirim' ? <ArrowUpRight className="w-3.5 h-3.5" /> : <ArrowDownRight className="w-3.5 h-3.5" />}
-                      <span>{log.type}</span>
+                      <span>{log.type === 'Kirim' ? t('income') : t('expense')}</span>
                     </span>
                   </td>
-                  <td className="p-5 text-sm text-gray-500 dark:text-gray-400">{log.notes || '---'}</td>
+                  <td className="p-5 text-sm text-gray-500 dark:text-gray-400">{translateNote(log.notes)}</td>
                 </tr>
               ))}
             </tbody>
@@ -161,15 +182,15 @@ export default function Transactions() {
                 >
                   {modalType === 'kirim' ? (
                     <>
-                      <option value="Inkassatsiya">Inkassatsiya</option>
-                      <option value="Boshqa kirim">Boshqa kirim</option>
+                      <option value="Inkassatsiya">{t('collection')}</option>
+                      <option value="Boshqa kirim">{t('transactions.other_income')}</option>
                     </>
                   ) : (
                     <>
-                      <option value="Yoqilg'i xaridi">Yoqilg'i xaridi</option>
-                      <option value="Xodim oyligi">Xodim oyligi</option>
-                      <option value="Ijara va soliqlar">Ijara va soliqlar</option>
-                      <option value="Boshqa chiqim">Boshqa chiqim</option>
+                      <option value="Yoqilg'i xaridi">{t('fuel_purchase')}</option>
+                      <option value="Xodim oyligi">{t('employee_salary')}</option>
+                      <option value="Ijara va soliqlar">{t('transactions.rent_and_taxes')}</option>
+                      <option value="Boshqa chiqim">{t('transactions.other_expense')}</option>
                     </>
                   )}
                 </select>
@@ -196,7 +217,7 @@ export default function Transactions() {
                   onChange={(e) => setNotes(e.target.value)}
                   rows="3"
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm"
-                  placeholder="Batafsil ma'lumot kiritish..."
+                  placeholder={t('transactions.notes_placeholder')}
                 />
               </div>
 

@@ -27,7 +27,7 @@ export default function MobileDashboard() {
 
   useEffect(() => {
     // NavFilter fallback for mobile
-    if (!['gas', 'petrol', 'electric'].includes(navFilter)) {
+    if (!['gas', 'petrol'].includes(navFilter)) {
       setNavFilter('gas');
     }
 
@@ -100,18 +100,6 @@ export default function MobileDashboard() {
         >
           <Fuel className="w-5 h-5 mb-1" />
           <span>{t('petrol')}</span>
-        </button>
-        <button
-          onClick={() => setNavFilter('electric')}
-          className={cn(
-            "flex-1 flex flex-col items-center justify-center p-3 rounded-xl font-bold text-xs transition-all border-2",
-            navFilter === 'electric'
-              ? "bg-green-600 text-white border-green-600 shadow-md shadow-green-500/30"
-              : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400"
-          )}
-        >
-          <Activity className="w-5 h-5 mb-1" />
-          <span>Elektr</span>
         </button>
       </div>
 
@@ -268,16 +256,14 @@ export default function MobileDashboard() {
                   </div>
                   <div className="space-y-5">
                     {[
-                      { label: 'Metan', revenue: stats.fuelSplit?.METHANE?.total_revenue || 0, color: 'bg-blue-500' },
-                      { label: 'Propan', revenue: stats.fuelSplit?.PROPANE?.total_revenue || 0, color: 'bg-orange-500' },
+                      { key: 'methane', label: t('methane'), revenue: stats.fuelSplit?.METHANE?.total_revenue || 0, color: 'bg-blue-500' },
+                      { key: 'propane', label: t('propane'), revenue: stats.fuelSplit?.PROPANE?.total_revenue || 0, color: 'bg-orange-500' },
                     ].filter(item =>
-                      gasTab === 'all' ||
-                      (gasTab === 'methane' && item.label === 'Metan') ||
-                      (gasTab === 'propane' && item.label === 'Propan')
+                      gasTab === 'all' || gasTab === item.key
                     ).map((item) => {
                       const pct = stats.totalRevenue ? (item.revenue / stats.totalRevenue) * 100 : 0;
                       return (
-                        <div key={item.label}>
+                        <div key={item.key}>
                           <div className="flex justify-between mb-1.5">
                             <span className="text-xs font-bold text-gray-700 dark:text-gray-300">{item.label}</span>
                             <span className="text-xs font-black text-gray-900 dark:text-white">{pct.toFixed(1)}%</span>
@@ -451,92 +437,6 @@ export default function MobileDashboard() {
                   </div>
                 </div>
 
-              </div>
-            </>
-          )}
-        </>
-      )}
-
-      {/* ══════════════════════════════════════
-          ELEKTR ko'rinishi
-      ══════════════════════════════════════ */}
-      {navFilter === 'electric' && (
-        <>
-          {loading ? (
-            <div className="h-64 flex items-center justify-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500"></div></div>
-          ) : !stats ? (
-            <div className="h-64 flex items-center justify-center text-red-500 font-bold text-sm">Ma'lumot topilmadi!</div>
-          ) : (
-            <>
-              {/* Electric Metrics Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-green-100 dark:border-green-900/50">
-                  <div className="flex justify-between items-start mb-2">
-                    <p className="text-sm font-bold text-gray-500 dark:text-gray-400">Elektr Savdosi</p>
-                    <div className="p-2 bg-green-50 dark:bg-green-900/30 rounded-xl text-green-600 dark:text-green-400">
-                      <Activity className="w-5 h-5" />
-                    </div>
-                  </div>
-                  <h3 className="text-2xl font-black text-gray-900 dark:text-white">
-                    {formatCurrency(stats.fuelSplit?.ELECTRIC?.volume_l || 0)} <span className="text-xs font-bold">kW</span>
-                  </h3>
-                  <p className="text-xs font-bold text-gray-400 mt-1">{formatCurrency(stats.fuelSplit?.ELECTRIC?.total_revenue || 0)} UZS</p>
-                  <div className="mt-3 h-1.5 bg-green-100 dark:bg-green-900/50 rounded-full overflow-hidden">
-                    <div className="h-full bg-green-500 rounded-full" style={{ width: `${stats.totalRevenue ? Math.min(100, ((stats.fuelSplit?.ELECTRIC?.total_revenue || 0) / stats.totalRevenue) * 100) : 0}%` }}></div>
-                  </div>
-                </div>
-
-                <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
-                  <div className="flex justify-between items-start mb-2">
-                    <p className="text-sm font-bold text-gray-500 dark:text-gray-400">Elektr Jami Tushum</p>
-                    <div className="p-2 bg-blue-50 dark:bg-blue-900/30 rounded-xl text-blue-600 dark:text-blue-400">
-                      <TrendingUp className="w-5 h-5" />
-                    </div>
-                  </div>
-                  <h3 className="text-2xl font-black text-gray-900 dark:text-white">
-                    {formatCurrency(stats.fuelSplit?.ELECTRIC?.total_revenue || 0)} <span className="text-xs font-bold">UZS</span>
-                  </h3>
-                  <p className="text-xs font-bold text-gray-400 mt-1">Tarif: {formatCurrency(fuelPrices?.ELECTRIC || 1200)} UZS / 1 kW</p>
-                </div>
-              </div>
-
-              {/* Payment Split for Electric */}
-              <div className="grid grid-cols-1 mt-2">
-                <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
-                  <h3 className="text-sm font-black text-gray-900 dark:text-white mb-5">To'lovlar Ulushi (Elektr)</h3>
-                  <div className="space-y-5">
-                    <div>
-                      <div className="flex justify-between mb-1.5">
-                         <span className="text-xs font-bold text-gray-700 dark:text-gray-300">Bank kartasi</span>
-                         <span className="text-xs font-black text-gray-900 dark:text-white">{(stats.electricPaymentSplit?.BANK_CARD?.percentage || 0).toFixed(1)}%</span>
-                      </div>
-                      <div className="w-full h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                        <div className="h-full bg-blue-500 rounded-full transition-all" style={{ width: `${stats.electricPaymentSplit?.BANK_CARD?.percentage || 0}%` }}></div>
-                      </div>
-                      <p className="text-[10px] font-bold text-gray-400 mt-1">{formatCurrency(stats.electricPaymentSplit?.BANK_CARD?.amount || 0)} UZS</p>
-                    </div>
-                    <div>
-                      <div className="flex justify-between mb-1.5">
-                        <span className="text-xs font-bold text-gray-700 dark:text-gray-300">Naqd pul</span>
-                        <span className="text-xs font-black text-gray-900 dark:text-white">{(stats.electricPaymentSplit?.CASH?.percentage || 0).toFixed(1)}%</span>
-                      </div>
-                      <div className="w-full h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                        <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${stats.electricPaymentSplit?.CASH?.percentage || 0}%` }}></div>
-                      </div>
-                      <p className="text-[10px] font-bold text-gray-400 mt-1">{formatCurrency(stats.electricPaymentSplit?.CASH?.amount || 0)} UZS</p>
-                    </div>
-                    <div>
-                      <div className="flex justify-between mb-1.5">
-                        <span className="text-xs font-bold text-gray-700 dark:text-gray-300">Aralash to'lov</span>
-                        <span className="text-xs font-black text-gray-900 dark:text-white">{(stats.electricPaymentSplit?.MIXED?.percentage || 0).toFixed(1)}%</span>
-                      </div>
-                      <div className="w-full h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                        <div className="h-full bg-purple-500 rounded-full transition-all" style={{ width: `${stats.electricPaymentSplit?.MIXED?.percentage || 0}%` }}></div>
-                      </div>
-                      <p className="text-[10px] font-bold text-gray-400 mt-1">{formatCurrency(stats.electricPaymentSplit?.MIXED?.amount || 0)} UZS</p>
-                    </div>
-                  </div>
-                </div>
               </div>
             </>
           )}

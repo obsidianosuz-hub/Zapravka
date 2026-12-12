@@ -143,18 +143,6 @@ export default function Tariffs() {
           <Fuel className="w-4 h-4" />
           {t('tariffs.petrol')}
         </button>
-        <button
-          onClick={() => setActiveTab('ELEKTR')}
-          className={cn(
-            "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 border flex items-center gap-2",
-            activeTab === 'ELEKTR'
-              ? "bg-yellow-500 text-white border-yellow-600 shadow-sm"
-              : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:bg-yellow-50 dark:hover:bg-gray-700 hover:text-yellow-600 dark:hover:text-yellow-400"
-          )}
-        >
-          <Zap className="w-4 h-4" />
-          {t('tariffs.electric')}
-        </button>
       </div>
 
       {/* ── Fuel Cards Grid ── */}

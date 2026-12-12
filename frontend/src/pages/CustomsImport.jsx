@@ -29,6 +29,20 @@ export default function CustomsImport() {
   const [dutyFeeInput, setDutyFeeInput] = useState('');
   const [statusInput, setStatusInput] = useState('Yo\'lda');
 
+  const CUSTOMS_STATUS_KEYS = {
+    "Yo'lda": "customs.status_transit",
+    "Chegarada": "customs.status_border",
+    "Qabul qilindi": "customs.status_accepted",
+  };
+
+  const PRODUCT_KEYS = {
+    "Metan": "customs.product_methane",
+    "Propan": "customs.product_propane",
+  };
+
+  const translateStatus = (s) => (CUSTOMS_STATUS_KEYS[s] ? t(CUSTOMS_STATUS_KEYS[s]) : s);
+  const translateProduct = (p) => (PRODUCT_KEYS[p] ? t(PRODUCT_KEYS[p]) : p);
+
   // Compute metrics
   const shipmentsInTransit = declarations
     .filter(d => d.status === 'Yo\'lda' || d.status === 'Chegarada')
@@ -220,7 +234,7 @@ export default function CustomsImport() {
               {declarations.map((d) => (
                 <tr key={d.id} className="hover:bg-gray-50 dark:hover:bg-gray-900/40 transition-colors">
                   <td className="py-4 font-mono text-sm font-bold text-gray-900 dark:text-white">{d.id}</td>
-                  <td className="py-4 text-sm font-semibold">{d.productType}</td>
+                  <td className="py-4 text-sm font-semibold">{translateProduct(d.productType)}</td>
                   <td className="py-4 text-sm font-bold">{d.amount}</td>
                   <td className="py-4 text-sm font-semibold">{d.dutyFee.toLocaleString()} UZS</td>
                   <td className="py-4 text-sm text-gray-550 dark:text-gray-400">{d.arrivalTime}</td>
@@ -231,7 +245,7 @@ export default function CustomsImport() {
                       d.status === 'Yo\'lda' ? "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400" :
                       "bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
                     )}>
-                      {d.status}
+                      {translateStatus(d.status)}
                     </span>
                   </td>
                   <td className="py-4 text-right">
@@ -281,7 +295,7 @@ export default function CustomsImport() {
                   value={gtdId}
                   onChange={(e) => setGtdId(e.target.value)}
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold"
-                  placeholder="Masalan: UZ-10008-2026-0043"
+                  placeholder={t('customs.ph_gtd')}
                 />
               </div>
 
@@ -297,8 +311,8 @@ export default function CustomsImport() {
                   <option value="Benzin AI-95">Benzin AI-95</option>
                   <option value="Benzin AI-98">Benzin AI-98</option>
                   <option value="Benzin AI-100">Benzin AI-100</option>
-                  <option value="Metan">Metan</option>
-                  <option value="Propan">Propan</option>
+                  <option value="Metan">{t('customs.product_methane')}</option>
+                  <option value="Propan">{t('customs.product_propane')}</option>
                 </select>
               </div>
 
@@ -310,7 +324,7 @@ export default function CustomsImport() {
                   value={volumeAmount}
                   onChange={(e) => setVolumeAmount(e.target.value)}
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold"
-                  placeholder="Litr yoki m³ da"
+                  placeholder={t('customs.ph_amount')}
                 />
               </div>
 
@@ -322,7 +336,7 @@ export default function CustomsImport() {
                   value={dutyFeeInput}
                   onChange={(e) => setDutyFeeInput(e.target.value)}
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold"
-                  placeholder="Boj to'lovi miqdori"
+                  placeholder={t('customs.ph_duty')}
                 />
               </div>
 
@@ -333,9 +347,9 @@ export default function CustomsImport() {
                   onChange={(e) => setStatusInput(e.target.value)}
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-semibold"
                 >
-                  <option value="Yo'lda">Yo'lda</option>
-                  <option value="Chegarada">Chegarada</option>
-                  <option value="Qabul qilindi">Qabul qilindi</option>
+                  <option value="Yo'lda">{t('customs.status_transit')}</option>
+                  <option value="Chegarada">{t('customs.status_border')}</option>
+                  <option value="Qabul qilindi">{t('customs.status_accepted')}</option>
                 </select>
               </div>
 

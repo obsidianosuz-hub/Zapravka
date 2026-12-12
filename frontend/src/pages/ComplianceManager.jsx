@@ -33,6 +33,22 @@ export default function ComplianceManager() {
   const [issuer, setIssuer] = useState('');
   const [expiryDate, setExpiryDate] = useState('');
 
+  const PERMIT_NAME_KEYS = {
+    "O'zenergoinspeksiya Litsenziyasi": "compliance.default_1_name",
+    "Metrologiya Qiyoslash Sertifikati - 1-kolonka": "compliance.default_2_name",
+    "FVV Yong'in Xavfsizligi Xulosasi": "compliance.default_3_name",
+    "Sanoat Xavfsizligi Ruxsatnomasi": "compliance.default_4_name",
+  };
+
+  const CATEGORY_KEYS = {
+    "Litsenziya": "compliance.cat_license",
+    "Metrologiya/Kalibrlash": "compliance.cat_metrology",
+    "Xavfsizlik": "compliance.cat_safety",
+  };
+
+  const translatePermitName = (name) => (PERMIT_NAME_KEYS[name] ? t(PERMIT_NAME_KEYS[name]) : name);
+  const translateCategory = (cat) => (CATEGORY_KEYS[cat] ? t(CATEGORY_KEYS[cat]) : cat);
+
   const triggerToast = (msg) => {
     setToast(msg);
     setTimeout(() => {
@@ -229,7 +245,7 @@ export default function ComplianceManager() {
                         <div className="p-2 bg-indigo-500/10 text-indigo-550 dark:text-indigo-400 rounded-lg">
                           <Award className="w-4 h-4" />
                         </div>
-                        <span className="text-sm font-bold text-gray-900 dark:text-white">{p.name}</span>
+                        <span className="text-sm font-bold text-gray-900 dark:text-white">{translatePermitName(p.name)}</span>
                       </div>
                     </td>
                     <td className="py-4">
@@ -241,7 +257,7 @@ export default function ComplianceManager() {
                           ? "bg-cyan-50 text-cyan-605 border-cyan-100 dark:bg-cyan-950/20 dark:text-cyan-400 dark:border-cyan-900/30"
                           : "bg-amber-50 text-amber-600 border-amber-100 dark:bg-amber-950/20 dark:text-amber-400 dark:border-amber-900/30"
                       )}>
-                        {p.category}
+                        {translateCategory(p.category)}
                       </span>
                     </td>
                     <td className="py-4 text-sm font-semibold">{p.issuer}</td>
@@ -259,9 +275,9 @@ export default function ComplianceManager() {
                     </td>
                     <td className="py-4 text-center">
                       <button 
-                        onClick={() => triggerToast(`Yuklab olish boshlandi: permit_${p.id}.pdf`)}
+                        onClick={() => triggerToast(`${t('compliance.download_toast')}: permit_${p.id}.pdf`)}
                         className="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-gray-600 dark:text-gray-250 rounded-lg transition-all"
-                        title="Yuklab olish"
+                        title={t('compliance.download')}
                       >
                         <Download className="w-4 h-4" />
                       </button>
@@ -270,7 +286,7 @@ export default function ComplianceManager() {
                       <button
                         onClick={() => handleDelete(p.id)}
                         className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
-                        title="O'chirish"
+                        title={t('compliance.delete')}
                       >
                         <Trash2 className="w-4.5 h-4.5" />
                       </button>
@@ -309,7 +325,7 @@ export default function ComplianceManager() {
                   value={docName}
                   onChange={(e) => setDocName(e.target.value)}
                   className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-95-0 dark:text-white focus:outline-none text-sm font-semibold"
-                  placeholder="Masalan: FVV Yong'in Xavfsizligi"
+                  placeholder={t('compliance.ph_name')}
                 />
               </div>
 
@@ -321,9 +337,9 @@ export default function ComplianceManager() {
                     onChange={(e) => setCategory(e.target.value)}
                     className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-950 dark:text-white focus:outline-none text-sm font-semibold"
                   >
-                    <option value="Litsenziya">Litsenziya</option>
-                    <option value="Metrologiya/Kalibrlash">Metrologiya</option>
-                    <option value="Xavfsizlik">Xavfsizlik</option>
+                    <option value="Litsenziya">{t('compliance.cat_license')}</option>
+                    <option value="Metrologiya/Kalibrlash">{t('compliance.cat_metrology')}</option>
+                    <option value="Xavfsizlik">{t('compliance.cat_safety')}</option>
                   </select>
                 </div>
                 <div>
@@ -334,7 +350,7 @@ export default function ComplianceManager() {
                     value={issuer}
                     onChange={(e) => setIssuer(e.target.value)}
                     className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-95-0 dark:text-white focus:outline-none text-sm font-semibold"
-                    placeholder="Masalan: FVV"
+                    placeholder={t('compliance.ph_issuer')}
                   />
                 </div>
               </div>

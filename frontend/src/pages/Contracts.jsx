@@ -29,6 +29,19 @@ export default function Contracts() {
   });
 
   const [toast, setToast] = useState('');
+
+  const CONTRACT_NAME_KEYS = {
+    "A-92 Yetkazib Berish Shartnomasi": "contracts.default_1_name",
+    "Import Xom-ashyo Kelishuvi": "contracts.default_2_name",
+  };
+
+  const CONTRACT_STATUS_KEYS = {
+    "Faol": "contracts.status_active",
+    "Kutilmoqda": "contracts.status_pending",
+  };
+
+  const translateContractName = (name) => (CONTRACT_NAME_KEYS[name] ? t(CONTRACT_NAME_KEYS[name]) : name);
+  const translateContractStatus = (status) => (CONTRACT_STATUS_KEYS[status] ? t(CONTRACT_STATUS_KEYS[status]) : status);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [creationMode, setCreationMode] = useState('upload'); // 'upload' | 'template'
 
@@ -191,7 +204,7 @@ export default function Contracts() {
                         </div>
                         <div>
                           <span className="text-sm font-bold text-gray-900 dark:text-white block">{c.number}</span>
-                          <span className="text-xs text-gray-500 dark:text-gray-400">{c.name}</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">{translateContractName(c.name)}</span>
                         </div>
                       </div>
                     </td>
@@ -207,12 +220,12 @@ export default function Contracts() {
                           ? "bg-amber-50 text-amber-600 border-amber-100 dark:bg-amber-950/20 dark:text-amber-400 dark:border-amber-900/30"
                           : "bg-red-50 text-red-600 border-red-100 dark:bg-red-950/20 dark:text-red-400 dark:border-red-900/30"
                       )}>
-                        {c.status}
+                        {translateContractStatus(c.status)}
                       </span>
                     </td>
                     <td className="py-4 text-center">
                       <button 
-                        onClick={() => triggerToast(`Yuklab olish boshlandi: contract_${c.number}.${c.fileType}`)}
+                        onClick={() => triggerToast(`${t('contracts.download_toast')}: contract_${c.number}.${c.fileType}`)}
                         className="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-gray-600 dark:text-gray-200 rounded-lg transition-all"
                         title={t('contracts.download')}
                       >
@@ -299,7 +312,7 @@ export default function Contracts() {
                         value={contractNumber}
                         onChange={(e) => setContractNumber(e.target.value)}
                         className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-950 dark:text-white focus:outline-none text-sm font-semibold"
-                        placeholder="Masalan: SH-2026/06"
+                        placeholder={t('contracts.ph_num')}
                       />
                     </div>
                     <div>
@@ -310,7 +323,7 @@ export default function Contracts() {
                         value={contractName}
                         onChange={(e) => setContractName(e.target.value)}
                         className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-950 dark:text-white focus:outline-none text-sm font-semibold"
-                        placeholder="Masalan: Methane Gaz Yetkazib Berish"
+                        placeholder={t('contracts.ph_name')}
                       />
                     </div>
                   </div>
@@ -323,7 +336,7 @@ export default function Contracts() {
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
                         className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-950 dark:text-white focus:outline-none text-sm font-semibold"
-                        placeholder="Masalan: Petromaruz"
+                        placeholder={t('contracts.ph_client')}
                       />
                     </div>
                     <div>
@@ -333,7 +346,7 @@ export default function Contracts() {
                         value={totalAmount}
                         onChange={(e) => setTotalAmount(e.target.value)}
                         className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-950 dark:text-white focus:outline-none text-sm font-semibold"
-                        placeholder="Masalan: 15000000"
+                        placeholder={t('contracts.ph_amount')}
                       />
                     </div>
                   </div>
@@ -368,7 +381,7 @@ export default function Contracts() {
                         value={placeholders.SHARTNOMA_RAQAMI}
                         onChange={(e) => handlePlaceholderChange('SHARTNOMA_RAQAMI', e.target.value)}
                         className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-950 dark:text-white focus:outline-none text-sm font-semibold"
-                        placeholder="Masalan: SH-2026/99"
+                        placeholder={t('contracts.ph_tpl_num')}
                       />
                     </div>
                     <div>
@@ -378,7 +391,7 @@ export default function Contracts() {
                         value={placeholders.MIJOZ_NOMI}
                         onChange={(e) => handlePlaceholderChange('MIJOZ_NOMI', e.target.value)}
                         className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-950 dark:text-white focus:outline-none text-sm font-semibold"
-                        placeholder="Masalan: Toshkent Yoqilg'i MCHJ"
+                        placeholder={t('contracts.ph_tpl_client')}
                       />
                     </div>
                   </div>
@@ -391,7 +404,7 @@ export default function Contracts() {
                         value={placeholders.SUMMA}
                         onChange={(e) => handlePlaceholderChange('SUMMA', e.target.value)}
                         className="w-full p-3 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-950 dark:text-white focus:outline-none text-sm font-semibold"
-                        placeholder="Masalan: 45000000"
+                        placeholder={t('contracts.ph_tpl_amount')}
                       />
                     </div>
                     <div>

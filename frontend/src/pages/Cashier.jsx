@@ -475,7 +475,6 @@ export default function Cashier() {
     const cat = d.fuelType?.category?.toLowerCase();
     if (navFilter === 'gas') return ['methane', 'propane'].includes(cat);
     if (navFilter === 'petrol') return ['ai_80', 'ai_92', 'ai_95', 'ai_98', 'ai_100', 'diesel'].includes(cat);
-    if (navFilter === 'electric') return cat?.includes('electric');
     return true;
   });
 
@@ -524,17 +523,8 @@ export default function Cashier() {
                   <span>⛽</span><span>{t('petrol') || 'Benzin'}</span>
                 </button>
                 <button
-                  onClick={() => setNavFilter('electric')}
-                  className={cn(
-                    "flex items-center space-x-1.5 px-3 py-2 rounded-xl border-2 text-sm font-semibold transition-all",
-                    navFilter === 'electric' ? "bg-green-600 text-white border-green-600" : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400"
-                  )}
-                >
-                  <span>⚡</span><span>{t('electric') || 'Elektr'}</span>
-                </button>
-                <button
                   onClick={() => {
-                    setNewType(navFilter === 'petrol' ? 'AI_80' : navFilter === 'electric' ? 'ELECTRIC' : 'METHANE');
+                    setNewType(navFilter === 'petrol' ? 'AI_80' : 'METHANE');
                     setIsModalOpen(true);
                   }}
                   className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-medium transition-colors shadow-sm"
@@ -930,7 +920,6 @@ export default function Cashier() {
             <h3 className="text-xl font-black mb-4">
               {navFilter === 'gas' && (t('add_gas_dispenser') || "Yangi Gaz Kalonkasi Qo'shish")}
               {navFilter === 'petrol' && (t('add_petrol_dispenser') || "Yangi Benzin Kalonkasi Qo'shish")}
-              {navFilter === 'electric' && (t('add_electric_dispenser') || "Yangi Elektr Stansiyasi Qo'shish")}
             </h3>
 
             <form onSubmit={handleAddDispenser} className="space-y-4">
@@ -951,7 +940,6 @@ export default function Cashier() {
                 <label className="block text-sm font-semibold mb-2">
                   {navFilter === 'gas' && (t('gas_type') || "Gaz Turi")}
                   {navFilter === 'petrol' && (t('petrol_type') || "Yoqilg'i Markasi")}
-                  {navFilter === 'electric' && (t('electric_connector_type') || "Ulagich / Quvvat Turi")}
                 </label>
                 <select
                   value={newType}
@@ -971,14 +959,6 @@ export default function Cashier() {
                       <option value="AI_95">AI-95</option>
                       <option value="AI_98">AI-98</option>
                       <option value="AI_100">AI-100</option>
-                    </>
-                  )}
-                  {navFilter === 'electric' && (
-                    <>
-                      <option value="ELECTRIC">GB/T (DC Fast)</option>
-                      <option value="ELECTRIC_CCS2">CCS2 (Fast)</option>
-                      <option value="ELECTRIC_TYPE2">Type 2 (AC)</option>
-                      <option value="ELECTRIC_120KW">120 kW Fast Charger</option>
                     </>
                   )}
                 </select>
